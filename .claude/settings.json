@@ -34,5 +34,17 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Artifact",
+      "WebFetch",
+      "WebSearch",
+      "mcp__Firecrawl",
+      "mcp__Shopify",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__read_documentation",
+      "mcp__github"
+    ]
   }
 }
