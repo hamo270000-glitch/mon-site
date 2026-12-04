@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="nd-s nd-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="nd-env nd-faq">
+    <div class="nd-faq__tete" data-nd-reveal>
+      {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+      {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+      {%- if s.texte != blank -%}<div class="nd-para nd-apparait" style="--d: 300ms">{{ s.texte }}</div>{%- endif -%}
+    </div>
+    <div class="nd-faq__liste" data-nd-reveal>
+      {%- for block in section.blocks -%}
+        <details class="nd-q nd-apparait" style="--d: {{ forloop.index0 | times: 60 }}ms" {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.question }}</span><i aria-hidden="true"></i></summary>
+          <div class="nd-q__rep">{{ block.settings.reponse }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Questions",
+  "class": "nd-sec-faq",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Questions fréquentes" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Tu te / [demandes]…" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Une autre question ? Écris-nous, on répond sous 24 h ouvrées.</p>" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "La housse passe-t-elle en machine ?" },
+      { "type": "richtext", "id": "reponse", "label": "Réponse", "default": "<p>Oui, elle se retire avec sa fermeture éclair et se lave à 30 °C.</p>" }
+    ] }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Nidou – Questions", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

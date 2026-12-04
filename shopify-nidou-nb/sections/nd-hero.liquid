@@ -1,0 +1,67 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="nd-hero nd-hero--{{ s.hauteur }}" style="--voile: {{ s.voile | divided_by: 100.0 }}" data-nd-reveal data-nd-hero>
+  <div class="nd-hero__media" data-nd-parallax="0.18">
+    {%- if s.image != blank -%}
+      {%- if s.image_mobile != blank -%}
+        {{ s.image_mobile | image_url: width: 1100 | image_tag: class: 'nd-hero__img nd-hero__img--mobile', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600, 900, 1100', alt: s.image_mobile.alt }}
+      {%- endif -%}
+      {{ s.image | image_url: width: 2400 | image_tag: class: 'nd-hero__img nd-hero__img--desktop', loading: 'eager', sizes: '100vw', widths: '1000, 1600, 2000, 2400', alt: s.image.alt }}
+    {%- else -%}
+      <div class="nd-hero__vide">{{ 'hero-apparel-1' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="nd-hero__contenu nd-env">
+    <div class="nd-hero__haut">
+      {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait" style="--d: 100ms">{{ s.surtitre }}</p>{%- endif -%}
+      {%- render 'nd-titre', texte: s.titre, balise: 'h1', classe: 'nd-hero__titre' -%}
+    </div>
+    <div class="nd-hero__bas">
+      {%- if s.texte != blank -%}<div class="nd-hero__texte nd-apparait" style="--d: 550ms">{{ s.texte }}</div>{%- endif -%}
+      <div class="nd-boutons nd-apparait" style="--d: 700ms">
+        {%- if s.bouton_1 != blank -%}<a class="nd-btn nd-btn--blanc" href="{{ s.lien_1 }}" data-nd-aimant><span>{{ s.bouton_1 }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+        {%- if s.bouton_2 != blank -%}<a class="nd-btn nd-btn--ligne-blanc" href="{{ s.lien_2 }}"><span>{{ s.bouton_2 }}</span></a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.badge != blank -%}
+    <div class="nd-badge nd-apparait" style="--d: 900ms" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="nd-cercle-{{ section.id }}" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#nd-cercle-{{ section.id }}">{{ s.badge }}</textPath></text>
+      </svg>
+      <span class="nd-badge__centre">{{ s.badge_centre }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if s.indice -%}
+    <div class="nd-hero__indice" aria-hidden="true"><span class="nd-mono">Défiler</span><i></i></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Grande photo",
+  "class": "nd-sec-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (ordinateur)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo (téléphone)" },
+    { "type": "select", "id": "hauteur", "label": "Hauteur", "options": [{ "value": "plein", "label": "Plein écran" }, { "value": "grand", "label": "Grand" }, { "value": "moyen", "label": "Moyen" }], "default": "plein" },
+    { "type": "range", "id": "voile", "label": "Assombrir la photo", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Paniers orthopédiques · du S au XXL" },
+    { "type": "text", "id": "titre", "label": "Titre", "info": "« / » pour aller à la ligne, [mot] pour l'écrire en italique.", "default": "Il dort [mieux.] / Il bouge [mieux.]" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Une mousse à mémoire de forme qui soulage ses hanches et ses articulations, nuit après nuit.</p>" },
+    { "type": "text", "id": "bouton_1", "label": "Bouton 1", "default": "Choisir son panier" },
+    { "type": "url", "id": "lien_1", "label": "Lien du bouton 1" },
+    { "type": "text", "id": "bouton_2", "label": "Bouton 2", "default": "Guide des tailles" },
+    { "type": "url", "id": "lien_2", "label": "Lien du bouton 2" },
+    { "type": "text", "id": "badge", "label": "Texte du badge qui tourne", "default": "MOUSSE À MÉMOIRE DE FORME · HOUSSE LAVABLE · " },
+    { "type": "text", "id": "badge_centre", "label": "Centre du badge", "default": "N" },
+    { "type": "checkbox", "id": "indice", "label": "Afficher « Défiler »", "default": true }
+  ],
+  "presets": [{ "name": "Nidou – Grande photo" }]
+}
+{% endschema %}

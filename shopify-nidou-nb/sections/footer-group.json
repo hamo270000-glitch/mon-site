@@ -1,0 +1,22 @@
+{
+  "type": "footer",
+  "name": "Nidou pied de page",
+  "sections": {
+    "pied": {
+      "type": "nd-footer",
+      "settings": {
+        "lettre_titre": "La lettre Nidou",
+        "lettre_texte": "Conseils sommeil et nouveautés, une à deux fois par mois.",
+        "menu_1": "menu-chien",
+        "menu_1_titre": "Boutique",
+        "menu_2": "aide",
+        "menu_2_titre": "Aide",
+        "contact": "Réponse sous 24 h ouvrées",
+        "mot_geant": "NIDOU"
+      }
+    }
+  },
+  "order": [
+    "pied"
+  ]
+}

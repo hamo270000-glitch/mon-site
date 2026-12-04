@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="nd-s nd-fond--{{ s.fond }}" id="tailles" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="nd-env" data-nd-tailles>
+    <div class="nd-entete nd-entete--centre" data-nd-reveal>
+      {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+      {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+      {%- if s.texte != blank -%}<div class="nd-para nd-apparait" style="--d: 300ms">{{ s.texte }}</div>{%- endif -%}
+    </div>
+
+    <div class="nd-curseur" data-nd-reveal>
+      <label for="nd-poids-{{ section.id }}" class="nd-curseur__label">
+        <span class="nd-mono">Poids de ton chien</span>
+        <output class="nd-curseur__val" data-nd-poids-val>{{ s.poids_defaut }} kg</output>
+      </label>
+      <input type="range" id="nd-poids-{{ section.id }}" min="1" max="80" step="1" value="{{ s.poids_defaut }}" data-nd-poids>
+      <div class="nd-curseur__echelle nd-mono" aria-hidden="true"><span>1 kg</span><span>40 kg</span><span>80 kg</span></div>
+    </div>
+
+    <div class="nd-tailles">
+      {%- for block in section.blocks -%}
+        <div class="nd-taille" data-nd-taille data-min="{{ block.settings.poids_min }}" data-max="{{ block.settings.poids_max }}" {{ block.shopify_attributes }}>
+          <span class="nd-taille__lettre">{{ block.settings.lettre }}</span>
+          <span class="nd-mono nd-taille__dim">{{ block.settings.dimensions }}</span>
+          <span class="nd-taille__poids">{{ block.settings.poids_min }} – {{ block.settings.poids_max }} kg</span>
+          <span class="nd-taille__races">{{ block.settings.races }}</span>
+          <span class="nd-taille__ok nd-mono">Notre conseil</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Guide des tailles",
+  "class": "nd-sec-tailles",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Guide des tailles" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Quelle taille / pour [lui] ?" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Bouge le curseur. En cas de doute, prends la taille au-dessus : un chien aime pouvoir s'étirer.</p>" },
+    { "type": "range", "id": "poids_defaut", "label": "Poids affiché au départ", "min": 1, "max": 80, "step": 1, "unit": "kg", "default": 25 },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "blocks": [
+    { "type": "taille", "name": "Taille", "settings": [
+      { "type": "text", "id": "lettre", "label": "Taille", "default": "M" },
+      { "type": "text", "id": "dimensions", "label": "Dimensions", "default": "76 × 51 cm" },
+      { "type": "number", "id": "poids_min", "label": "Poids minimum (kg)", "default": 10 },
+      { "type": "number", "id": "poids_max", "label": "Poids maximum (kg)", "default": 20 },
+      { "type": "text", "id": "races", "label": "Exemples de races", "default": "Beagle, Carlin, Shih Tzu" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Nidou – Guide des tailles", "blocks": [{ "type": "taille" }] }]
+}
+{% endschema %}

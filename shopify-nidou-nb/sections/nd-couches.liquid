@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="nd-couches nd-fond--{{ s.fond }}" data-nd-couches style="--nb: {{ section.blocks.size }}">
+  <div class="nd-couches__collant">
+    <div class="nd-env nd-couches__grille">
+      <div class="nd-couches__texte" data-nd-reveal>
+        {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+        {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+        {%- if s.texte != blank -%}<div class="nd-para nd-apparait" style="--d: 300ms">{{ s.texte }}</div>{%- endif -%}
+        <ol class="nd-couches__liste">
+          {%- for block in section.blocks -%}
+            <li class="nd-couches__item" data-nd-couche-item="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <span class="nd-mono">0{{ forloop.index }} · {{ block.settings.epaisseur }}</span>
+              <strong>{{ block.settings.nom }}</strong>
+              <span class="nd-couches__desc">{{ block.settings.description }}</span>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+
+      <div class="nd-couches__scene" aria-hidden="true">
+        <div class="nd-couches__pile">
+          {%- for block in section.blocks reversed -%}
+            {%- assign idx = forloop.length | minus: forloop.index -%}
+            <div class="nd-couche nd-couche--{{ block.settings.teinte }}" style="--k: {{ idx }}; --h: {{ block.settings.hauteur }}px">
+              <span class="nd-couche__dessus"></span><span class="nd-couche__face"></span><span class="nd-couche__cote"></span>
+            </div>
+          {%- endfor -%}
+        </div>
+        <p class="nd-couches__legende nd-mono">{{ s.legende }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Les couches (relief 3D)",
+  "class": "nd-sec-couches",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Ce qu'il y a dedans" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Pensé couche / par [couche.]" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Fais défiler : le panier s'ouvre pour te montrer comment il soutient ton chien.</p>" },
+    { "type": "text", "id": "legende", "label": "Légende sous le dessin", "default": "Vue éclatée · Nidou" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "gris" }
+  ],
+  "blocks": [
+    { "type": "couche", "name": "Couche", "settings": [
+      { "type": "text", "id": "nom", "label": "Nom", "default": "Housse déhoussable" },
+      { "type": "text", "id": "epaisseur", "label": "Épaisseur ou détail", "default": "lavable à 30 °C" },
+      { "type": "textarea", "id": "description", "label": "Description", "default": "Douce, avec fermeture éclair, elle passe en machine." },
+      { "type": "range", "id": "hauteur", "label": "Épaisseur du dessin", "min": 6, "max": 60, "step": 2, "unit": "px", "default": 12 },
+      { "type": "select", "id": "teinte", "label": "Teinte", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "clair", "label": "Gris clair" }, { "value": "moyen", "label": "Gris" }, { "value": "fonce", "label": "Gris foncé" }, { "value": "noir", "label": "Noir" }], "default": "blanc" }
+    ] }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "Nidou – Les couches (relief 3D)", "blocks": [{ "type": "couche" }] }]
+}
+{% endschema %}

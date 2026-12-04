@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+<section class="nd-s nd-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="nd-env">
+    {%- if s.titre != blank -%}
+      <div class="nd-entete" data-nd-reveal>
+        <div>
+          {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+          {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="nd-avantages" data-nd-reveal>
+      {%- for block in section.blocks -%}
+        <div class="nd-avantage nd-apparait" style="--d: {{ forloop.index0 | times: 90 }}ms" data-nd-tilt {{ block.shopify_attributes }}>
+          <span class="nd-avantage__ico" aria-hidden="true">
+            {%- case block.settings.icone -%}
+              {%- when 'mousse' -%}<svg viewBox="0 0 32 32"><path d="M4 20c4-4 8 4 12 0s8 4 12 0"/><path d="M4 14c4-4 8 4 12 0s8 4 12 0"/><rect x="3" y="7" width="26" height="19" rx="3"/></svg>
+              {%- when 'lavable' -%}<svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="25" rx="3"/><circle cx="16" cy="18" r="6.5"/><path d="M12.5 18.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0"/><path d="M9 8h2M14 8h2"/></svg>
+              {%- when 'livraison' -%}<svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>
+              {%- when 'retour' -%}<svg viewBox="0 0 32 32"><path d="M8 12h14a6 6 0 0 1 0 12h-9"/><path d="m12 7-5 5 5 5"/></svg>
+              {%- when 'lune' -%}<svg viewBox="0 0 32 32"><path d="M23 21A10 10 0 0 1 12.5 6.5 10 10 0 1 0 25.5 19.5 9.8 9.8 0 0 1 23 21z"/></svg>
+              {%- else -%}<svg viewBox="0 0 32 32"><path d="M16 27s-10-6.2-10-13.2A5.5 5.5 0 0 1 16 10a5.5 5.5 0 0 1 10 3.8C26 20.8 16 27 16 27z"/></svg>
+            {%- endcase -%}
+          </span>
+          <h3 class="nd-avantage__titre">{{ block.settings.titre }}</h3>
+          <p class="nd-avantage__texte">{{ block.settings.texte }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Avantages",
+  "class": "nd-sec-avantages",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Pourquoi Nidou" },
+    { "type": "text", "id": "titre", "label": "Titre (facultatif)", "default": "Le confort, / sans [compromis]" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "blocks": [
+    { "type": "avantage", "name": "Avantage", "settings": [
+      { "type": "select", "id": "icone", "label": "Icône", "options": [{ "value": "mousse", "label": "Mousse" }, { "value": "lavable", "label": "Lavable" }, { "value": "livraison", "label": "Livraison" }, { "value": "retour", "label": "Retour" }, { "value": "lune", "label": "Sommeil" }, { "value": "coeur", "label": "Cœur" }], "default": "mousse" },
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Mousse à mémoire de forme" },
+      { "type": "textarea", "id": "texte", "label": "Texte", "default": "Elle épouse le corps de ton chien et soulage ses appuis." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Nidou – Avantages", "blocks": [{ "type": "avantage" }] }]
+}
+{% endschema %}

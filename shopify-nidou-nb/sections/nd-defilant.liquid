@@ -1,0 +1,30 @@
+<section class="nd-defilant nd-fond--{{ section.settings.fond }} nd-defilant--{{ section.settings.style }}{% if section.settings.sens == 'droite' %} nd-defilant--inverse{% endif %}" style="--vitesse: {{ section.settings.vitesse }}s">
+  <div class="nd-defilant__piste">
+    {%- for i in (1..2) -%}
+      <div class="nd-defilant__groupe" {% if i == 2 %}aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="nd-defilant__mot" {{ block.shopify_attributes }}>{{ block.settings.texte | replace: '[', '<em>' | replace: ']', '</em>' }}</span>
+          <span class="nd-defilant__sep" aria-hidden="true">✦</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Texte qui défile",
+  "class": "nd-sec-defilant",
+  "settings": [
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "select", "id": "style", "label": "Style des lettres", "options": [{ "value": "plein", "label": "Pleines" }, { "value": "contour", "label": "Contour (relief)" }, { "value": "mixte", "label": "Mélangé" }], "default": "mixte" },
+    { "type": "select", "id": "sens", "label": "Sens", "options": [{ "value": "gauche", "label": "Vers la gauche" }, { "value": "droite", "label": "Vers la droite" }], "default": "gauche" },
+    { "type": "range", "id": "vitesse", "label": "Durée d'un tour (secondes)", "min": 10, "max": 80, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    { "type": "mot", "name": "Mot", "settings": [{ "type": "text", "id": "texte", "label": "Texte", "info": "[mot] pour l'italique", "default": "Dors mieux" }] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Nidou – Texte qui défile", "blocks": [{ "type": "mot" }, { "type": "mot", "settings": { "texte": "Bouge [mieux]" } }] }]
+}
+{% endschema %}

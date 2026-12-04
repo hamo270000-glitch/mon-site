@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="nd-s nd-fond--blanc" style="--pt: 56px; --pb: 104px">
+  <div class="nd-env">
+    <div class="nd-entete nd-entete--collection" data-nd-reveal>
+      <div>
+        <p class="nd-surtitre nd-apparait">{{ collection.products_count }} {{ s.mot_produits }}</p>
+        {%- render 'nd-titre', texte: collection.title, balise: 'h1', classe: 'nd-h1' -%}
+      </div>
+      {%- if collection.description != blank -%}<div class="nd-para nd-apparait" style="--d: 300ms">{{ collection.description }}</div>{%- endif -%}
+    </div>
+    {%- paginate collection.products by s.par_page -%}
+      <div class="nd-grille nd-grille--{{ s.colonnes }}">
+        {%- for produit in collection.products -%}
+          {%- render 'nd-carte', produit: produit, index: forloop.index0 -%}
+        {%- else -%}
+          <p class="nd-para">Aucun produit pour le moment.</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="nd-pagination nd-mono" aria-label="Pages">{{ paginate | default_pagination: next: 'Suivant →', previous: '← Précédent' }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Collection",
+  "class": "nd-sec-collection",
+  "settings": [
+    { "type": "text", "id": "mot_produits", "label": "Mot après le nombre", "default": "paniers" },
+    { "type": "range", "id": "par_page", "label": "Produits par page", "min": 4, "max": 48, "step": 4, "default": 24 },
+    { "type": "select", "id": "colonnes", "label": "Colonnes sur ordinateur", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "3" }
+  ]
+}
+{% endschema %}

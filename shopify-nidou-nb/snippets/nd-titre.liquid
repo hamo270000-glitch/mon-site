@@ -1,0 +1,13 @@
+{%- comment -%}
+  Titre animé ligne par ligne.
+  « / » = retour à la ligne, [mot] = mot en italique.
+  Paramètres : texte, balise (h1/h2/h3), classe
+{%- endcomment -%}
+{%- assign nd_balise = balise | default: 'h2' -%}
+{%- assign nd_lignes = texte | split: '/' -%}
+<{{ nd_balise }} class="nd-titre {{ classe }}">
+  {%- for l in nd_lignes -%}
+    {%- assign nd_l = l | strip | replace: '[', '<em>' | replace: ']', '</em>' -%}
+    <span class="nd-l" style="--i: {{ forloop.index0 }}"><span>{{ nd_l }}</span></span>
+  {%- endfor -%}
+</{{ nd_balise }}>

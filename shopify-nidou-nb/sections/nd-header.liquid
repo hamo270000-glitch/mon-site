@@ -1,0 +1,71 @@
+<header class="nd-header" data-nd-header>
+  <div class="nd-header__in nd-env">
+    <button class="nd-header__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nd-tiroir" data-nd-burger>
+      <span></span><span></span>
+    </button>
+
+    <a class="nd-logo" href="{{ routes.root_url }}" aria-label="{{ section.settings.logo_texte | default: shop.name }} – accueil">
+      {%- if section.settings.logo != blank -%}
+        {%- capture nd_style -%}height: {{ section.settings.logo_hauteur }}px{%- endcapture -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: class: 'nd-logo__img', style: nd_style, alt: shop.name }}
+      {%- else -%}
+        <span class="nd-logo__mot">{{ section.settings.logo_texte }}</span>
+        {%- if section.settings.logo_sous != blank -%}<span class="nd-logo__sous">{{ section.settings.logo_sous }}</span>{%- endif -%}
+      {%- endif -%}
+    </a>
+
+    <nav class="nd-nav" aria-label="Menu principal">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}><span data-nd-txt="{{ link.title | escape }}">{{ link.title }}</span></a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="nd-header__icones">
+      <a href="{{ routes.search_url }}" class="nd-ico" aria-label="Rechercher">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+      <a href="{{ routes.account_url }}" class="nd-ico nd-ico--compte" aria-label="Mon compte">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></svg>
+      </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="nd-ico nd-panier" aria-label="Panier, {{ cart.item_count }} article(s)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="nd-panier__nb">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="nd-tiroir" id="nd-tiroir" hidden data-nd-tiroir>
+  <div class="nd-tiroir__fond" data-nd-fermer></div>
+  <div class="nd-tiroir__panneau" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="nd-tiroir__haut">
+      <span class="nd-mono">Menu</span>
+      <button type="button" class="nd-tiroir__x" aria-label="Fermer le menu" data-nd-fermer>✕</button>
+    </div>
+    <ul class="nd-tiroir__liens">
+      {%- for link in section.settings.menu.links -%}
+        <li style="--i: {{ forloop.index0 }}"><a href="{{ link.url }}">{{ link.title }}<span aria-hidden="true">→</span></a></li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.tiroir_texte != blank -%}<p class="nd-tiroir__bas">{{ section.settings.tiroir_texte }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nidou – En-tête",
+  "class": "nd-sec-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (image, facultatif)" },
+    { "type": "range", "id": "logo_hauteur", "label": "Hauteur du logo image", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 36 },
+    { "type": "text", "id": "logo_texte", "label": "Logo texte (si pas d'image)", "default": "NIDOU" },
+    { "type": "text", "id": "logo_sous", "label": "Petit texte sous le logo", "default": "Couchage pour chiens" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "tiroir_texte", "label": "Texte en bas du menu téléphone", "default": "Une question ? On te répond sous 24 h." }
+  ]
+}
+{% endschema %}

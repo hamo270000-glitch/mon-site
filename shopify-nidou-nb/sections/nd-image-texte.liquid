@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="nd-s nd-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="nd-env nd-it nd-it--{{ s.cote }}" data-nd-reveal>
+    <div class="nd-it__media nd-masque">
+      <div class="nd-it__cadre" data-nd-parallax="0.08">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', class: 'nd-it__img', alt: s.image.alt }}
+        {%- else -%}
+          <div class="nd-ph nd-ph--grand"><span class="nd-ph__lettre">N</span><span class="nd-ph__mention">Ajoute une photo</span></div>
+        {%- endif -%}
+      </div>
+      {%- if s.etiquette != blank -%}<span class="nd-it__etiquette nd-mono">{{ s.etiquette }}</span>{%- endif -%}
+    </div>
+    <div class="nd-it__texte">
+      {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+      {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+      {%- if s.texte != blank -%}<div class="nd-para nd-apparait" style="--d: 300ms">{{ s.texte }}</div>{%- endif -%}
+      {%- if s.bouton != blank -%}
+        <div class="nd-boutons nd-apparait" style="--d: 450ms"><a class="nd-btn {% if s.fond == 'noir' %}nd-btn--blanc{% else %}nd-btn--noir{% endif %}" href="{{ s.lien }}" data-nd-aimant><span>{{ s.bouton }}</span><i aria-hidden="true">→</i></a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Image et texte",
+  "class": "nd-sec-it",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "select", "id": "cote", "label": "Photo à", "options": [{ "value": "gauche", "label": "Gauche" }, { "value": "droite", "label": "Droite" }], "default": "gauche" },
+    { "type": "text", "id": "etiquette", "label": "Étiquette sur la photo", "default": "Nouveau" },
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Nouveau chez Nidou" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Le panier / [rafraîchissant]" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Une housse respirante qui garde ton chien au frais quand il fait chaud, sur une base en mousse à mémoire de forme.</p>" },
+    { "type": "text", "id": "bouton", "label": "Bouton", "default": "Le découvrir" },
+    { "type": "url", "id": "lien", "label": "Lien du bouton" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "presets": [{ "name": "Nidou – Image et texte" }]
+}
+{% endschema %}

@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "main": {
+      "type": "nd-collection",
+      "settings": {
+        "mot_produits": "paniers",
+        "par_page": 24,
+        "colonnes": "3"
+      }
+    },
+    "defilant": {
+      "type": "nd-defilant",
+      "blocks": {
+        "mot_1": {
+          "type": "mot",
+          "settings": {
+            "texte": "Dors mieux"
+          }
+        },
+        "mot_2": {
+          "type": "mot",
+          "settings": {
+            "texte": "Bouge [mieux]"
+          }
+        },
+        "mot_3": {
+          "type": "mot",
+          "settings": {
+            "texte": "Mousse à mémoire"
+          }
+        },
+        "mot_4": {
+          "type": "mot",
+          "settings": {
+            "texte": "Housse [lavable]"
+          }
+        }
+      },
+      "block_order": [
+        "mot_1",
+        "mot_2",
+        "mot_3",
+        "mot_4"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "style": "mixte",
+        "sens": "gauche",
+        "vitesse": 35
+      }
+    },
+    "tailles": {
+      "type": "nd-tailles",
+      "blocks": {
+        "taille_1": {
+          "type": "taille",
+          "settings": {
+            "lettre": "S",
+            "dimensions": "61 × 41 cm",
+            "poids_min": 1,
+            "poids_max": 10,
+            "races": "Chihuahua, Yorkshire, Bichon, Teckel"
+          }
+        },
+        "taille_2": {
+          "type": "taille",
+          "settings": {
+            "lettre": "M",
+            "dimensions": "76 × 51 cm",
+            "poids_min": 11,
+            "poids_max": 20,
+            "races": "Beagle, Carlin, Shih Tzu, Jack Russell"
+          }
+        },
+        "taille_3": {
+          "type": "taille",
+          "settings": {
+            "lettre": "L",
+            "dimensions": "91 × 69 cm",
+            "poids_min": 21,
+            "poids_max": 32,
+            "races": "Border Collie, Cocker, Berger australien"
+          }
+        },
+        "taille_4": {
+          "type": "taille",
+          "settings": {
+            "lettre": "XL",
+            "dimensions": "114 × 89 cm",
+            "poids_min": 33,
+            "poids_max": 45,
+            "races": "Labrador, Golden Retriever, Husky"
+          }
+        },
+        "taille_5": {
+          "type": "taille",
+          "settings": {
+            "lettre": "XXL",
+            "dimensions": "135 × 107 cm",
+            "poids_min": 46,
+            "poids_max": 80,
+            "races": "Berger allemand, Bouvier bernois, Dogue"
+          }
+        }
+      },
+      "block_order": [
+        "taille_1",
+        "taille_2",
+        "taille_3",
+        "taille_4",
+        "taille_5"
+      ],
+      "settings": {
+        "surtitre": "Guide des tailles",
+        "titre": "Quelle taille / pour [lui] ?",
+        "texte": "<p>Bouge le curseur. En cas de doute, prends la taille au-dessus : un chien aime pouvoir s'étirer.</p>",
+        "poids_defaut": 25,
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "appel": {
+      "type": "nd-appel",
+      "settings": {
+        "surtitre": "Une question ?",
+        "titre": "On te répond / sous [24 h.]",
+        "texte": "<p>Taille, lavage, livraison : une vraie personne te répond, en français.</p>",
+        "bouton": "Nous écrire",
+        "lien": "shopify://pages/contact",
+        "espace_haut": 24,
+        "espace_bas": 104
+      }
+    }
+  },
+  "order": [
+    "main",
+    "defilant",
+    "tailles",
+    "appel"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "type": "header",
+  "name": "Nidou en-tête",
+  "sections": {
+    "annonce": {
+      "type": "nd-annonce",
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "texte": "En stock",
+            "lien": ""
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "texte": "Livraison suivie",
+            "lien": ""
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "texte": "14 jours pour changer d'avis",
+            "lien": ""
+          }
+        },
+        "m4": {
+          "type": "message",
+          "settings": {
+            "texte": "Housse lavable en machine",
+            "lien": ""
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {
+        "fond": "noir",
+        "vitesse": 35
+      }
+    },
+    "entete": {
+      "type": "nd-header",
+      "settings": {
+        "logo_texte": "NIDOU",
+        "logo_sous": "Couchage pour chiens",
+        "menu": "menu-chien",
+        "logo_hauteur": 36,
+        "tiroir_texte": "Une question ? On te répond sous 24 h."
+      }
+    }
+  },
+  "order": [
+    "annonce",
+    "entete"
+  ]
+}

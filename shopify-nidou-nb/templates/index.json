@@ -1,0 +1,402 @@
+{
+  "sections": {
+    "hero": {
+      "type": "nd-hero",
+      "settings": {
+        "image": "shopify://shop_images/nidou-heros-samoyede.jpg",
+        "image_mobile": "shopify://shop_images/nidou-heros-samoyede-mobile.jpg",
+        "hauteur": "plein",
+        "voile": 35,
+        "surtitre": "Paniers orthopédiques · du S au XXL",
+        "titre": "Il dort [mieux.] / Il bouge [mieux.]",
+        "texte": "<p>Une mousse à mémoire de forme qui soulage ses hanches et ses articulations, nuit après nuit.</p>",
+        "bouton_1": "Choisir son panier",
+        "lien_1": "shopify://collections/paniers-chien",
+        "bouton_2": "Guide des tailles",
+        "lien_2": "shopify://pages/guide-des-tailles",
+        "badge": "MOUSSE À MÉMOIRE DE FORME · HOUSSE LAVABLE · ",
+        "badge_centre": "N",
+        "indice": true
+      }
+    },
+    "defilant": {
+      "type": "nd-defilant",
+      "blocks": {
+        "mot_1": {
+          "type": "mot",
+          "settings": {
+            "texte": "Dors mieux"
+          }
+        },
+        "mot_2": {
+          "type": "mot",
+          "settings": {
+            "texte": "Bouge [mieux]"
+          }
+        },
+        "mot_3": {
+          "type": "mot",
+          "settings": {
+            "texte": "Mousse à mémoire"
+          }
+        },
+        "mot_4": {
+          "type": "mot",
+          "settings": {
+            "texte": "Housse [lavable]"
+          }
+        }
+      },
+      "block_order": [
+        "mot_1",
+        "mot_2",
+        "mot_3",
+        "mot_4"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "style": "mixte",
+        "sens": "gauche",
+        "vitesse": 35
+      }
+    },
+    "produits": {
+      "type": "nd-produits",
+      "settings": {
+        "surtitre": "La collection",
+        "titre": "Nos [préférés]",
+        "collection": "paniers-chien",
+        "nombre": 8,
+        "colonnes": "4",
+        "carrousel_mobile": true,
+        "lien_texte": "Voir tous les paniers",
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "couches": {
+      "type": "nd-couches",
+      "blocks": {
+        "couche_1": {
+          "type": "couche",
+          "settings": {
+            "nom": "Housse déhoussable",
+            "epaisseur": "lavable à 30 °C",
+            "description": "Douce, avec fermeture éclair : elle passe en machine.",
+            "hauteur": 8,
+            "teinte": "blanc"
+          }
+        },
+        "couche_2": {
+          "type": "couche",
+          "settings": {
+            "nom": "Mousse à mémoire de forme",
+            "epaisseur": "épouse son corps",
+            "description": "Elle prend la forme de ton chien et répartit son poids.",
+            "hauteur": 22,
+            "teinte": "clair"
+          }
+        },
+        "couche_3": {
+          "type": "couche",
+          "settings": {
+            "nom": "Socle en mousse",
+            "epaisseur": "garde la forme",
+            "description": "La base qui porte tout et évite de sentir le sol.",
+            "hauteur": 34,
+            "teinte": "moyen"
+          }
+        },
+        "couche_4": {
+          "type": "couche",
+          "settings": {
+            "nom": "Dessous",
+            "epaisseur": "fond du panier",
+            "description": "Le tissu du dessous, côté sol.",
+            "hauteur": 8,
+            "teinte": "noir"
+          }
+        }
+      },
+      "block_order": [
+        "couche_1",
+        "couche_2",
+        "couche_3",
+        "couche_4"
+      ],
+      "settings": {
+        "surtitre": "Ce qu'il y a dedans",
+        "titre": "Pensé couche / par [couche.]",
+        "texte": "<p>Fais défiler : le panier s'ouvre pour te montrer comment il soutient ton chien.</p>",
+        "legende": "Vue éclatée · Nidou",
+        "fond": "gris"
+      }
+    },
+    "image_texte": {
+      "type": "nd-image-texte",
+      "settings": {
+        "image": "shopify://shop_images/nidou-heros-samoyede-mobile.jpg",
+        "cote": "gauche",
+        "etiquette": "Nouveau",
+        "surtitre": "Nouveau chez Nidou",
+        "titre": "Le panier / [rafraîchissant]",
+        "texte": "<p>Une housse respirante qui garde ton chien au frais quand il fait chaud, sur une base en mousse à mémoire de forme avec rebords appui-tête.</p>",
+        "bouton": "Le découvrir",
+        "lien": "shopify://products/panier-orthopedique-panier-rafraichissant-bleu-ciel",
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "chiffres": {
+      "type": "nd-chiffres",
+      "blocks": {
+        "chiffre_1": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 5,
+            "suffixe": "tailles",
+            "label": "du S au XXL, du Chihuahua au Dogue"
+          }
+        },
+        "chiffre_2": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 30,
+            "suffixe": "°C",
+            "label": "la housse passe en machine"
+          }
+        },
+        "chiffre_3": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 14,
+            "suffixe": "jours",
+            "label": "pour changer d'avis"
+          }
+        },
+        "chiffre_4": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 24,
+            "suffixe": "h",
+            "label": "pour te répondre, en français"
+          }
+        }
+      },
+      "block_order": [
+        "chiffre_1",
+        "chiffre_2",
+        "chiffre_3",
+        "chiffre_4"
+      ],
+      "settings": {
+        "titre": "",
+        "fond": "noir",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "tailles": {
+      "type": "nd-tailles",
+      "blocks": {
+        "taille_1": {
+          "type": "taille",
+          "settings": {
+            "lettre": "S",
+            "dimensions": "61 × 41 cm",
+            "poids_min": 1,
+            "poids_max": 10,
+            "races": "Chihuahua, Yorkshire, Bichon, Teckel"
+          }
+        },
+        "taille_2": {
+          "type": "taille",
+          "settings": {
+            "lettre": "M",
+            "dimensions": "76 × 51 cm",
+            "poids_min": 11,
+            "poids_max": 20,
+            "races": "Beagle, Carlin, Shih Tzu, Jack Russell"
+          }
+        },
+        "taille_3": {
+          "type": "taille",
+          "settings": {
+            "lettre": "L",
+            "dimensions": "91 × 69 cm",
+            "poids_min": 21,
+            "poids_max": 32,
+            "races": "Border Collie, Cocker, Berger australien"
+          }
+        },
+        "taille_4": {
+          "type": "taille",
+          "settings": {
+            "lettre": "XL",
+            "dimensions": "114 × 89 cm",
+            "poids_min": 33,
+            "poids_max": 45,
+            "races": "Labrador, Golden Retriever, Husky"
+          }
+        },
+        "taille_5": {
+          "type": "taille",
+          "settings": {
+            "lettre": "XXL",
+            "dimensions": "135 × 107 cm",
+            "poids_min": 46,
+            "poids_max": 80,
+            "races": "Berger allemand, Bouvier bernois, Dogue"
+          }
+        }
+      },
+      "block_order": [
+        "taille_1",
+        "taille_2",
+        "taille_3",
+        "taille_4",
+        "taille_5"
+      ],
+      "settings": {
+        "surtitre": "Guide des tailles",
+        "titre": "Quelle taille / pour [lui] ?",
+        "texte": "<p>Bouge le curseur. En cas de doute, prends la taille au-dessus : un chien aime pouvoir s'étirer.</p>",
+        "poids_defaut": 25,
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "avantages": {
+      "type": "nd-avantages",
+      "blocks": {
+        "avantage_1": {
+          "type": "avantage",
+          "settings": {
+            "icone": "mousse",
+            "titre": "Mousse à mémoire de forme",
+            "texte": "Elle épouse le corps de ton chien et soulage ses hanches, ses épaules et ses coudes."
+          }
+        },
+        "avantage_2": {
+          "type": "avantage",
+          "settings": {
+            "icone": "lavable",
+            "titre": "Housse lavable",
+            "texte": "Déhoussable avec une fermeture éclair, elle se lave en machine."
+          }
+        },
+        "avantage_3": {
+          "type": "avantage",
+          "settings": {
+            "icone": "livraison",
+            "titre": "Livraison suivie",
+            "texte": "Tu suis ton colis jusqu'à ta porte."
+          }
+        },
+        "avantage_4": {
+          "type": "avantage",
+          "settings": {
+            "icone": "retour",
+            "titre": "14 jours pour changer d'avis",
+            "texte": "Après réception, tu as 14 jours pour nous retourner le panier."
+          }
+        }
+      },
+      "block_order": [
+        "avantage_1",
+        "avantage_2",
+        "avantage_3",
+        "avantage_4"
+      ],
+      "settings": {
+        "surtitre": "Pourquoi Nidou",
+        "titre": "Le confort, / sans [compromis]",
+        "fond": "gris",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "faq": {
+      "type": "nd-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Quelle taille choisir ?",
+            "reponse": "<p>Mesure ton chien allongé, du nez à la base de la queue, et ajoute 15 à 20 cm. En cas de doute, prends la taille au-dessus.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "La housse passe-t-elle en machine ?",
+            "reponse": "<p>Oui : elle se retire grâce à sa fermeture éclair et se lave à 30 °C. La mousse, elle, ne se lave pas en machine.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Le panier convient-il à un chien âgé ?",
+            "reponse": "<p>Oui, la mousse à mémoire de forme soulage les articulations. Pour un chien qui a du mal à monter, choisis un modèle avec un côté bas.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Combien de temps pour la livraison ?",
+            "reponse": "<p>Tu reçois un numéro de suivi dès l'envoi de ta commande.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Et si le panier ne me convient pas ?",
+            "reponse": "<p>Tu as 14 jours après réception pour changer d'avis et nous le retourner.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "surtitre": "Questions fréquentes",
+        "titre": "Tu te / [demandes]…",
+        "texte": "<p>Une autre question ? Écris-nous, on répond sous 24 h ouvrées.</p>",
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "appel": {
+      "type": "nd-appel",
+      "settings": {
+        "surtitre": "Une question ?",
+        "titre": "On te répond / sous [24 h.]",
+        "texte": "<p>Taille, lavage, livraison : une vraie personne te répond, en français.</p>",
+        "bouton": "Nous écrire",
+        "lien": "shopify://pages/contact",
+        "espace_haut": 24,
+        "espace_bas": 104
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "defilant",
+    "produits",
+    "couches",
+    "image_texte",
+    "chiffres",
+    "tailles",
+    "avantages",
+    "faq",
+    "appel"
+  ]
+}

@@ -1,0 +1,55 @@
+{%- assign s = section.settings -%}
+<footer class="nd-footer">
+  <div class="nd-env">
+    <div class="nd-footer__haut">
+      <div class="nd-footer__lettre">
+        <p class="nd-footer__titre">{{ s.lettre_titre }}</p>
+        <p class="nd-footer__petit">{{ s.lettre_texte }}</p>
+        {%- form 'customer', class: 'nd-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="nd-footer__ok">Merci, c'est noté !</p>
+          {%- else -%}
+            <label class="nd-cache" for="nd-mail-{{ section.id }}">Adresse e-mail</label>
+            <input id="nd-mail-{{ section.id }}" type="email" name="contact[email]" placeholder="Ton adresse e-mail" autocomplete="email" required>
+            <button type="submit" aria-label="S'inscrire">→</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+      <div class="nd-footer__menus">
+        {%- if s.menu_1 != blank -%}
+          <div><p class="nd-mono">{{ s.menu_1_titre }}</p><ul>{%- for link in s.menu_1.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul></div>
+        {%- endif -%}
+        {%- if s.menu_2 != blank -%}
+          <div><p class="nd-mono">{{ s.menu_2_titre }}</p><ul>{%- for link in s.menu_2.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul></div>
+        {%- endif -%}
+        <div><p class="nd-mono">Contact</p><ul><li>{{ s.contact }}</li></ul></div>
+      </div>
+    </div>
+    <p class="nd-footer__geant" aria-hidden="true" data-nd-reveal>
+      {%- assign lettres = s.mot_geant | split: '' -%}
+      {%- for l in lettres -%}<span style="--i: {{ forloop.index0 }}">{{ l }}</span>{%- endfor -%}
+    </p>
+    <div class="nd-footer__bas nd-mono">
+      <span>© {{ 'now' | date: '%Y' }} {{ s.mot_geant | capitalize }}</span>
+      <span>{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Nidou – Pied de page",
+  "class": "nd-sec-footer",
+  "settings": [
+    { "type": "text", "id": "lettre_titre", "label": "Titre lettre d'info", "default": "La lettre Nidou" },
+    { "type": "text", "id": "lettre_texte", "label": "Texte lettre d'info", "default": "Conseils sommeil et nouveautés, une à deux fois par mois." },
+    { "type": "link_list", "id": "menu_1", "label": "Menu 1" },
+    { "type": "text", "id": "menu_1_titre", "label": "Titre menu 1", "default": "Boutique" },
+    { "type": "link_list", "id": "menu_2", "label": "Menu 2" },
+    { "type": "text", "id": "menu_2_titre", "label": "Titre menu 2", "default": "Aide" },
+    { "type": "text", "id": "contact", "label": "Texte contact", "default": "Réponse sous 24 h ouvrées" },
+    { "type": "text", "id": "mot_geant", "label": "Grand mot en bas", "default": "NIDOU" }
+  ]
+}
+{% endschema %}

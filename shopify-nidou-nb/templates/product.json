@@ -1,0 +1,203 @@
+{
+  "sections": {
+    "main": {
+      "type": "nd-produit",
+      "blocks": {
+        "argument_1": {
+          "type": "argument",
+          "settings": {
+            "texte": "Mousse à mémoire de forme"
+          }
+        },
+        "argument_2": {
+          "type": "argument",
+          "settings": {
+            "texte": "Housse déhoussable, lavable en machine"
+          }
+        },
+        "argument_3": {
+          "type": "argument",
+          "settings": {
+            "texte": "Livraison suivie"
+          }
+        },
+        "argument_4": {
+          "type": "argument",
+          "settings": {
+            "texte": "14 jours pour changer d'avis"
+          }
+        },
+        "accordeon_1": {
+          "type": "accordeon",
+          "settings": {
+            "titre": "Quelle taille choisir ?",
+            "contenu": "<p>Mesure ton chien allongé, du nez à la base de la queue, et ajoute 15 à 20 cm. En cas de doute, prends la taille au-dessus.</p>"
+          }
+        },
+        "accordeon_2": {
+          "type": "accordeon",
+          "settings": {
+            "titre": "Entretien",
+            "contenu": "<p>La housse se retire et se lave en machine à 30 °C. Laisse-la sécher à l'air libre.</p>"
+          }
+        },
+        "accordeon_3": {
+          "type": "accordeon",
+          "settings": {
+            "titre": "Livraison et retours",
+            "contenu": "<p>Livraison suivie. Tu as 14 jours après réception pour changer d'avis.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "argument_1",
+        "argument_2",
+        "argument_3",
+        "argument_4",
+        "accordeon_1",
+        "accordeon_2",
+        "accordeon_3"
+      ],
+      "settings": {
+        "surtitre": "Panier orthopédique",
+        "mention_prix": "TVA incluse · Livraison suivie",
+        "bouton": "Ajouter au panier",
+        "paiement_rapide": false
+      }
+    },
+    "couches": {
+      "type": "nd-couches",
+      "blocks": {
+        "couche_1": {
+          "type": "couche",
+          "settings": {
+            "nom": "Housse déhoussable",
+            "epaisseur": "lavable à 30 °C",
+            "description": "Douce, avec fermeture éclair : elle passe en machine.",
+            "hauteur": 8,
+            "teinte": "blanc"
+          }
+        },
+        "couche_2": {
+          "type": "couche",
+          "settings": {
+            "nom": "Mousse à mémoire de forme",
+            "epaisseur": "épouse son corps",
+            "description": "Elle prend la forme de ton chien et répartit son poids.",
+            "hauteur": 22,
+            "teinte": "clair"
+          }
+        },
+        "couche_3": {
+          "type": "couche",
+          "settings": {
+            "nom": "Socle en mousse",
+            "epaisseur": "garde la forme",
+            "description": "La base qui porte tout et évite de sentir le sol.",
+            "hauteur": 34,
+            "teinte": "moyen"
+          }
+        },
+        "couche_4": {
+          "type": "couche",
+          "settings": {
+            "nom": "Dessous",
+            "epaisseur": "fond du panier",
+            "description": "Le tissu du dessous, côté sol.",
+            "hauteur": 8,
+            "teinte": "noir"
+          }
+        }
+      },
+      "block_order": [
+        "couche_1",
+        "couche_2",
+        "couche_3",
+        "couche_4"
+      ],
+      "settings": {
+        "surtitre": "Ce qu'il y a dedans",
+        "titre": "Pensé couche / par [couche.]",
+        "texte": "<p>Fais défiler : le panier s'ouvre pour te montrer comment il soutient ton chien.</p>",
+        "legende": "Vue éclatée · Nidou",
+        "fond": "gris"
+      }
+    },
+    "produits": {
+      "type": "nd-produits",
+      "settings": {
+        "surtitre": "Tu aimeras aussi",
+        "titre": "Les autres / [paniers]",
+        "collection": "paniers-chien",
+        "nombre": 4,
+        "colonnes": "4",
+        "carrousel_mobile": true,
+        "lien_texte": "Tout voir",
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "faq": {
+      "type": "nd-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Quelle taille choisir ?",
+            "reponse": "<p>Mesure ton chien allongé, du nez à la base de la queue, et ajoute 15 à 20 cm. En cas de doute, prends la taille au-dessus.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "La housse passe-t-elle en machine ?",
+            "reponse": "<p>Oui : elle se retire grâce à sa fermeture éclair et se lave à 30 °C. La mousse, elle, ne se lave pas en machine.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Le panier convient-il à un chien âgé ?",
+            "reponse": "<p>Oui, la mousse à mémoire de forme soulage les articulations. Pour un chien qui a du mal à monter, choisis un modèle avec un côté bas.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Combien de temps pour la livraison ?",
+            "reponse": "<p>Tu reçois un numéro de suivi dès l'envoi de ta commande.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Et si le panier ne me convient pas ?",
+            "reponse": "<p>Tu as 14 jours après réception pour changer d'avis et nous le retourner.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "surtitre": "Questions fréquentes",
+        "titre": "Tu te / [demandes]…",
+        "texte": "<p>Une autre question ? Écris-nous, on répond sous 24 h ouvrées.</p>",
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    }
+  },
+  "order": [
+    "main",
+    "couches",
+    "produits",
+    "faq"
+  ]
+}

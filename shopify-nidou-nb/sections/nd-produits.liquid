@@ -1,0 +1,49 @@
+{%- liquid
+  assign s = section.settings
+  assign c = s.collection
+-%}
+<section class="nd-s nd-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="nd-env">
+    <div class="nd-entete" data-nd-reveal>
+      <div>
+        {%- if s.surtitre != blank -%}<p class="nd-surtitre nd-apparait">{{ s.surtitre }}</p>{%- endif -%}
+        {%- render 'nd-titre', texte: s.titre, classe: 'nd-h2' -%}
+      </div>
+      {%- if s.lien_texte != blank and c != blank -%}
+        <a class="nd-lien-fleche nd-apparait" href="{{ c.url }}">{{ s.lien_texte }} <i aria-hidden="true">→</i></a>
+      {%- endif -%}
+    </div>
+
+    <div class="nd-grille nd-grille--{{ s.colonnes }}{% if s.carrousel_mobile %} nd-grille--carrousel{% endif %}">
+      {%- if c != blank and c.products_count > 0 -%}
+        {%- for produit in c.products limit: s.nombre -%}
+          {%- render 'nd-carte', produit: produit, index: forloop.index0 -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="nd-carte" data-nd-reveal><div class="nd-carte__media"><div class="nd-ph"><span class="nd-ph__lettre">N</span><span class="nd-ph__mention">Choisis une collection</span></div></div><div class="nd-carte__infos"><h3 class="nd-carte__titre">Panier orthopédique</h3><p class="nd-carte__prix">109,90 €</p></div></div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Produits",
+  "class": "nd-sec-produits",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "La collection" },
+    { "type": "text", "id": "titre", "label": "Titre", "info": "« / » pour aller à la ligne, [mot] en italique.", "default": "Nos [préférés]" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "nombre", "label": "Nombre de produits", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "select", "id": "colonnes", "label": "Colonnes sur ordinateur", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" },
+    { "type": "checkbox", "id": "carrousel_mobile", "label": "Défilement horizontal sur téléphone", "default": true },
+    { "type": "text", "id": "lien_texte", "label": "Texte du lien « tout voir »", "default": "Voir tous les paniers" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "presets": [{ "name": "Nidou – Produits" }]
+}
+{% endschema %}

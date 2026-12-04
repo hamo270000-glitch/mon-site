@@ -1,0 +1,109 @@
+{%- liquid
+  assign s = section.settings
+  assign v = product.selected_or_first_available_variant
+-%}
+<section class="nd-produit" data-nd-produit data-url="{{ product.url }}">
+  <div class="nd-env nd-produit__grille">
+    <div class="nd-produit__galerie">
+      {%- if product.media.size > 0 -%}
+        <div class="nd-galerie" data-nd-galerie>
+          {%- for media in product.media -%}
+            <figure class="nd-galerie__item">
+              {{ media | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1400', alt: media.alt }}
+            </figure>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}<p class="nd-galerie__compte nd-mono" data-nd-galerie-compte>1 / {{ product.media.size }}</p>{%- endif -%}
+      {%- else -%}
+        <div class="nd-ph nd-ph--produit" data-nd-tilt><span class="nd-ph__lettre">{{ product.title | slice: 0 }}</span><span class="nd-ph__mention">Photo à venir</span></div>
+      {%- endif -%}
+    </div>
+
+    <div class="nd-produit__infos">
+      <div class="nd-produit__collant">
+        <nav class="nd-fil nd-mono" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a> / {% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a> / {% endif %}<span>{{ product.title }}</span></nav>
+        {%- if s.surtitre != blank -%}<p class="nd-surtitre">{{ s.surtitre }}</p>{%- endif -%}
+        <h1 class="nd-titre nd-produit__titre">{{ product.title }}</h1>
+        <p class="nd-produit__prix" data-nd-prix>{{ v.price | money }}</p>
+        {%- if s.mention_prix != blank -%}<p class="nd-produit__mention nd-mono">{{ s.mention_prix }}</p>{%- endif -%}
+
+        {%- form 'product', product, class: 'nd-produit__form' -%}
+          <input type="hidden" name="id" value="{{ v.id }}" data-nd-variante>
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="nd-options" data-nd-option="{{ forloop.index0 }}">
+                <legend class="nd-mono">{{ option.name }} : <span data-nd-option-val>{{ option.selected_value }}</span></legend>
+                <div class="nd-options__liste">
+                  {%- for value in option.values -%}
+                    <label class="nd-pastille">
+                      <input type="radio" name="nd-opt-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <span>{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="nd-achat">
+            <div class="nd-qte">
+              <button type="button" aria-label="Moins" data-nd-qte="-1">−</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="Quantité">
+              <button type="button" aria-label="Plus" data-nd-qte="1">+</button>
+            </div>
+            <button type="submit" class="nd-btn nd-btn--noir nd-btn--large" data-nd-ajouter {% unless v.available %}disabled{% endunless %}>
+              <span data-nd-ajouter-txt>{% if v.available %}{{ s.bouton }}{% else %}Bientôt de retour{% endif %}</span>
+            </button>
+          </div>
+          {%- if s.paiement_rapide -%}{{ form | payment_button }}{%- endif -%}
+        {%- endform -%}
+
+        <ul class="nd-produit__plus">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'argument' -%}
+              <li {{ block.shopify_attributes }}><span aria-hidden="true">✓</span>{{ block.settings.texte }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if product.description != blank -%}
+          <details class="nd-q" open><summary><span>Description</span><i aria-hidden="true"></i></summary><div class="nd-q__rep">{{ product.description }}</div></details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordeon' -%}
+            <details class="nd-q" {{ block.shopify_attributes }}><summary><span>{{ block.settings.titre }}</span><i aria-hidden="true"></i></summary><div class="nd-q__rep">{{ block.settings.contenu }}</div></details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="nd-barre" data-nd-barre aria-hidden="true">
+    <div><strong>{{ product.title }}</strong><span data-nd-prix>{{ v.price | money }}</span></div>
+    <button type="button" class="nd-btn nd-btn--blanc" data-nd-barre-btn tabindex="-1">{{ s.bouton }}</button>
+  </div>
+
+  <script type="application/json" data-nd-variantes>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Nidou – Fiche produit",
+  "class": "nd-sec-produit",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus du nom", "default": "Panier orthopédique" },
+    { "type": "text", "id": "mention_prix", "label": "Mention sous le prix", "default": "TVA incluse · Livraison suivie" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "default": "Ajouter au panier" },
+    { "type": "checkbox", "id": "paiement_rapide", "label": "Bouton de paiement rapide", "default": false }
+  ],
+  "blocks": [
+    { "type": "argument", "name": "Argument", "settings": [{ "type": "text", "id": "texte", "label": "Texte", "default": "Housse lavable en machine" }] },
+    { "type": "accordeon", "name": "Onglet déroulant", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Livraison et retours" },
+      { "type": "richtext", "id": "contenu", "label": "Contenu", "default": "<p>Livraison suivie. Tu as 14 jours après réception pour changer d'avis.</p>" }
+    ] }
+  ]
+}
+{% endschema %}
