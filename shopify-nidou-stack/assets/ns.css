@@ -180,6 +180,7 @@ body :where(.ns-annonce, .ns-header, .ns-menu, .ns-cp, .ns-hero, .ns-s, .ns-prod
 .ns-carte__prix { font-size: .95rem; }
 .ns-carte__prix s { color: var(--ns-gris-3); margin-left: 6px; }
 .ns-carte__opt { font-size: .82rem; color: var(--ns-doux); }
+.ns-fond--gris .ns-carte__media, .ns-fond--gris .ns-carte .ns-ph, .ns-fond--gris .ns-carte .ns-ph__svg { background: #fff; }
 
 /* Grille collection */
 .ns-grille { display: grid; gap: 28px 16px; grid-template-columns: repeat(var(--c, 4), 1fr); }
@@ -448,7 +449,7 @@ body.ns-bloque { overflow: hidden; }
 @media (max-width: 749px) {
   .ns-logo__mot { font-size: 1.25rem; }
   .ns-logo__sous { font-size: .55rem; }
-  .ns-hero { min-height: min(var(--h, 75svh), 640px); align-items: flex-end; }
+  .ns-hero { min-height: max(var(--h, 75svh), 520px); align-items: flex-end; }
   .ns-hero__contenu { padding-block: 40px 32px; }
   .ns-hero__fond::after { background: linear-gradient(180deg, rgb(0 0 0 / calc(var(--voile) * .3)) 20%, rgb(0 0 0 / calc(var(--voile) + .35))); }
   .ns-hero__bloc .ns-btn { width: 100%; }
@@ -462,8 +463,8 @@ body.ns-bloque { overflow: hidden; }
   .ns-duo, .ns-etapes { grid-template-columns: 1fr; }
   .ns-duo__media { order: -1; aspect-ratio: 4 / 3; }
   .ns-duo--droite .ns-duo__media { order: 2; }
-  .ns-chiffres li { grid-template-columns: auto auto; }
-  .ns-chiffres p { grid-column: 1 / -1; padding: 4px 0 0; }
+  .ns-chiffres li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
+  .ns-chiffres p { flex-basis: 100%; padding: 4px 0 0; }
   .ns-produit { padding-top: 0; }
   .ns-produit__grille { grid-template-columns: 1fr; gap: 20px; }
   .ns-produit__galerie { position: static; margin-inline: calc(var(--ns-gout) * -1); }
