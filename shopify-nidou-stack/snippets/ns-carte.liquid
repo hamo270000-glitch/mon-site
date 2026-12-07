@@ -17,6 +17,6 @@
     {%- if produit.compare_at_price > produit.price %} <s>{{ produit.compare_at_price | money }}</s>{%- endif -%}
   </p>
   {%- unless produit.has_only_default_variant -%}
-    <p class="ns-carte__opt">{{ produit.variants.size }} {{ produit.options.first | downcase }}s</p>
+    <p class="ns-carte__opt">{{ produit.variants.size }} {{ produit.options.first | downcase }}{% if produit.variants.size > 1 %}s{% endif %}</p>
   {%- endunless -%}
 </li>
