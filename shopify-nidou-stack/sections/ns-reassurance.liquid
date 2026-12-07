@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="ns-reass ns-fond--{{ s.fond }}">
+  <div class="ns-env">
+    <ul class="ns-reass__liste">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {% render 'ns-icone', nom: block.settings.icone %}
+          <strong>{{ block.settings.titre }}</strong>
+          {%- if block.settings.texte != blank -%}<span>{{ block.settings.texte }}</span>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Réassurance",
+  "class": "ns-sec-reass",
+  "settings": [
+    { "type": "select", "id": "fond", "label": "Fond autour", "options": [{ "value": "noir", "label": "Noir" }, { "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }], "default": "noir" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "select", "id": "icone", "label": "Icône", "options": [
+        { "value": "cadeau", "label": "Cadeau" }, { "value": "bouclier", "label": "Sécurité" }, { "value": "camion", "label": "Livraison" },
+        { "value": "feuille", "label": "Feuille" }, { "value": "retour", "label": "Retour" }, { "value": "casque", "label": "Service client" },
+        { "value": "lavable", "label": "Lavable" }, { "value": "mousse", "label": "Mousse" }, { "value": "cadenas", "label": "Paiement" }
+      ], "default": "camion" },
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Livraison suivie" },
+      { "type": "text", "id": "texte", "label": "Texte" }
+    ] }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

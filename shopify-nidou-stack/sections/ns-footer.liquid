@@ -1,0 +1,66 @@
+{%- assign s = section.settings -%}
+<footer class="ns-footer">
+  <div class="ns-env">
+    <div class="ns-footer__grille">
+      <div class="ns-footer__marque">
+        <span class="ns-logo__mot">{{ s.logo_texte | default: shop.name }}</span>
+        {%- if s.texte != blank -%}<div class="ns-footer__txt">{{ s.texte }}</div>{%- endif -%}
+        {%- if s.instagram != blank or s.tiktok != blank or s.facebook != blank -%}
+          <ul class="ns-reseaux">
+            {%- if s.instagram != blank -%}<li><a href="{{ s.instagram }}" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a></li>{%- endif -%}
+            {%- if s.tiktok != blank -%}<li><a href="{{ s.tiktok }}" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.3 4 5 4"/></svg></a></li>{%- endif -%}
+            {%- if s.facebook != blank -%}<li><a href="{{ s.facebook }}" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a></li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      {%- for i in (1..2) -%}
+        {%- if i == 1 -%}{%- assign m = s.menu_1 -%}{%- else -%}{%- assign m = s.menu_2 -%}{%- endif -%}
+        {%- if m != blank -%}
+          <nav class="ns-footer__menu" aria-label="{{ m.title | escape }}">
+            <p class="ns-footer__titre">{{ m.title }}</p>
+            <ul>{%- for link in m.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="ns-footer__news">
+        <p class="ns-footer__titre">{{ s.news_titre }}</p>
+        {%- if s.news_texte != blank -%}<p class="ns-footer__petit">{{ s.news_texte }}</p>{%- endif -%}
+        {%- form 'customer', id: 'ns-footer-news', class: 'ns-champ ns-champ--sombre' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="ns-champ__ok" role="status">Merci, c'est noté !</p>
+          {%- else -%}
+            <input type="email" name="contact[email]" placeholder="Adresse e-mail" autocomplete="email" required aria-label="Adresse e-mail">
+            <button type="submit" aria-label="S'inscrire">{% render 'ns-icone', nom: 'envoi' %}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+
+    <ul class="ns-footer__legal">
+      {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+    </ul>
+    <div class="ns-footer__bas">
+      <div class="ns-paiements">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'ns-paiements__logo' }}{%- endfor -%}</div>
+      <p>© {{ 'now' | date: '%Y' }} {{ s.logo_texte | default: shop.name }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Stack – Pied de page",
+  "class": "ns-sec-footer",
+  "settings": [
+    { "type": "text", "id": "logo_texte", "label": "Nom de la marque", "default": "NIDOU" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Paniers orthopédiques pour chiens, du S au XXL.</p>" },
+    { "type": "url", "id": "instagram", "label": "Lien Instagram" },
+    { "type": "url", "id": "tiktok", "label": "Lien TikTok" },
+    { "type": "url", "id": "facebook", "label": "Lien Facebook" },
+    { "type": "link_list", "id": "menu_1", "label": "Menu 1", "default": "main-menu" },
+    { "type": "link_list", "id": "menu_2", "label": "Menu 2", "default": "footer" },
+    { "type": "text", "id": "news_titre", "label": "Titre newsletter", "default": "La lettre Nidou" },
+    { "type": "text", "id": "news_texte", "label": "Texte newsletter", "default": "Conseils et nouveautés, une à deux fois par mois." }
+  ]
+}
+{% endschema %}

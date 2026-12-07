@@ -1,0 +1,34 @@
+{%- assign s = section.settings -%}
+<section class="ns-s" style="--pt: 48px; --pb: 80px">
+  <div class="ns-env">
+    <div class="ns-tete">
+      <div>
+        <h1 class="ns-h2">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}<div class="ns-texte">{{ collection.description }}</div>{%- endif -%}
+      </div>
+      <p class="ns-compte">{{ collection.products_count }} {{ s.mot }}</p>
+    </div>
+    {%- paginate collection.products by s.par_page -%}
+      <ul class="ns-grille ns-grille--{{ s.colonnes }}">
+        {%- for produit in collection.products -%}
+          {%- render 'ns-carte', produit: produit -%}
+        {%- else -%}
+          <li><p class="ns-texte">Aucun produit pour le moment.</p></li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}<nav class="ns-pagination" aria-label="Pages">{{ paginate | default_pagination: next: 'Suivant →', previous: '← Précédent' }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Collection",
+  "class": "ns-sec-collection",
+  "settings": [
+    { "type": "text", "id": "mot", "label": "Mot après le nombre", "default": "produits" },
+    { "type": "range", "id": "par_page", "label": "Produits par page", "min": 4, "max": 48, "step": 4, "default": 24 },
+    { "type": "select", "id": "colonnes", "label": "Colonnes sur ordinateur", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" }
+  ]
+}
+{% endschema %}

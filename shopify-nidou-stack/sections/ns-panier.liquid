@@ -1,0 +1,101 @@
+{%- liquid
+  assign s = section.settings
+  assign seuil = s.seuil | times: 100
+-%}
+<div class="ns-cp" hidden data-ns-cp data-seuil="{{ seuil }}" data-monnaie="{{ cart.currency.iso_code }}">
+  <div class="ns-cp__fond" data-ns-cp-fermer></div>
+  <aside class="ns-cp__panneau" role="dialog" aria-modal="true" aria-label="Panier">
+    <div class="ns-cp__haut">
+      <p class="ns-cp__titre">Panier <span data-ns-cp-nb>({{ cart.item_count }})</span></p>
+      <button type="button" class="ns-ico-btn" aria-label="Fermer le panier" data-ns-cp-fermer>{% render 'ns-icone', nom: 'croix' %}</button>
+    </div>
+
+    {%- if seuil > 0 -%}
+      <div class="ns-cp__livraison">
+        <p data-ns-cp-liv-txt data-avant="{{ s.texte_avant | escape }}" data-apres="{{ s.texte_apres | escape }}">&nbsp;</p>
+        <div class="ns-cp__barre"><span data-ns-cp-barre></span></div>
+        <div class="ns-cp__paliers"><span>{% render 'ns-icone', nom: 'camion' %}{{ s.palier_texte }}</span></div>
+      </div>
+    {%- endif -%}
+
+    <div class="ns-cp__corps">
+      <ul class="ns-cp__lignes" data-ns-cp-lignes></ul>
+      <div class="ns-cp__vide" data-ns-cp-vide hidden>
+        <p>Ton panier est vide</p>
+        <a href="{{ routes.all_products_collection_url }}" class="ns-btn ns-btn--noir">Continuer mes achats</a>
+      </div>
+
+      {%- if s.collection != blank -%}
+        <div class="ns-cp__sugg" data-ns-cp-sugg>
+          <p class="ns-cp__sugg-titre">{{ s.suggestions_titre }}</p>
+          <ul class="ns-cp__sugg-liste">
+            {%- for p in s.collection.products limit: 8 -%}
+              {%- assign pv = p.selected_or_first_available_variant -%}
+              <li class="ns-cp__s" data-produit="{{ p.id }}">
+                <a href="{{ p.url }}" class="ns-cp__s-img">
+                  {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', alt: p.title }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'ns-ph__svg' }}{%- endif -%}
+                </a>
+                <div class="ns-cp__s-info">
+                  <a href="{{ p.url }}" class="ns-cp__s-nom">{{ p.title }}</a>
+                  <span class="ns-cp__s-prix">{% if p.price_varies %}dès {% endif %}{{ p.price_min | money }}</span>
+                  {%- if p.has_only_default_variant -%}
+                    <input type="hidden" value="{{ pv.id }}" data-ns-cp-s-var>
+                  {%- else -%}
+                    <select data-ns-cp-s-var aria-label="{{ p.options.first | escape }} – {{ p.title | escape }}">
+                      {%- for v in p.variants -%}<option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %} {% if v.id == pv.id %}selected{% endif %}>{{ v.title }}</option>{%- endfor -%}
+                    </select>
+                  {%- endif -%}
+                </div>
+                <button type="button" class="ns-cp__s-btn" data-ns-cp-s-ajout {% unless p.available %}disabled{% endunless %}>Ajouter</button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <form class="ns-cp__bas" action="{{ routes.cart_url }}" method="post" data-ns-cp-bas>
+      {%- if s.code_promo -%}
+        <details class="ns-cp__code">
+          <summary>Ajouter un code promo</summary>
+          <div class="ns-cp__code-champ">
+            <input type="text" placeholder="Code promo" autocomplete="off" aria-label="Code promo" data-ns-cp-code>
+            <button type="button" class="ns-btn ns-btn--ligne" data-ns-cp-code-ok>Appliquer</button>
+          </div>
+        </details>
+      {%- endif -%}
+      <div class="ns-cp__total"><span>Total estimé</span><strong data-ns-cp-total>{{ cart.total_price | money }}</strong></div>
+      {%- if s.mention != blank -%}<p class="ns-cp__mention">{{ s.mention }}</p>{%- endif -%}
+      <button type="submit" name="checkout" class="ns-btn ns-btn--noir ns-btn--plein">{% render 'ns-icone', nom: 'cadenas' %}{{ s.bouton }}</button>
+      {%- if s.logos -%}
+        <div class="ns-paiements" aria-label="Moyens de paiement acceptés">
+          {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'ns-paiements__logo' }}{%- endfor -%}
+        </div>
+      {%- endif -%}
+    </form>
+    <p class="ns-cp__erreur" data-ns-cp-erreur role="alert" hidden></p>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Stack – Panier tiroir",
+  "class": "ns-sec-panier",
+  "settings": [
+    { "type": "paragraph", "content": "Le panier s'ouvre sur le côté quand on clique sur l'icône panier ou sur « Ajouter au panier »." },
+    { "type": "header", "content": "Barre livraison offerte" },
+    { "type": "number", "id": "seuil", "label": "Livraison offerte dès (€). 0 = barre cachée", "default": 0 },
+    { "type": "text", "id": "texte_avant", "label": "Texte avant ([montant] = ce qu'il manque)", "default": "Plus que [montant] pour la livraison offerte !" },
+    { "type": "text", "id": "texte_apres", "label": "Texte quand c'est atteint", "default": "Bravo, ta livraison est offerte !" },
+    { "type": "text", "id": "palier_texte", "label": "Texte sous la barre", "default": "Livraison offerte" },
+    { "type": "header", "content": "Produits suggérés" },
+    { "type": "text", "id": "suggestions_titre", "label": "Titre", "default": "Tu aimeras aussi" },
+    { "type": "collection", "id": "collection", "label": "Collection suggérée" },
+    { "type": "header", "content": "Bas du panier" },
+    { "type": "checkbox", "id": "code_promo", "label": "Champ code promo", "default": true },
+    { "type": "text", "id": "mention", "label": "Petite mention", "default": "Livraison et taxes calculées au paiement." },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "default": "Paiement sécurisé" },
+    { "type": "checkbox", "id": "logos", "label": "Logos de paiement", "default": true }
+  ]
+}
+{% endschema %}

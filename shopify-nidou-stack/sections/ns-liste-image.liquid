@@ -1,0 +1,53 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="ns-env ns-duo ns-duo--{{ s.cote }}">
+    <div class="ns-duo__texte" data-ns-reveal>
+      <h2 class="ns-h2">{{ s.titre }}</h2>
+      {%- if s.texte != blank -%}<div class="ns-texte">{{ s.texte }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ns-points">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'ns-icone', nom: block.settings.icone %}
+              <div><strong>{{ block.settings.titre }}</strong>{%- if block.settings.texte != blank -%}<p>{{ block.settings.texte }}</p>{%- endif -%}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.bouton != blank -%}<a href="{{ s.lien | default: '#' }}" class="ns-btn ns-btn--noir">{{ s.bouton }}</a>{%- endif -%}
+    </div>
+    <div class="ns-duo__media" data-ns-reveal>
+      {%- render 'ns-image', image: s.image, dessin: 'lifestyle-1', largeur: 1400, tailles: '(min-width: 990px) 50vw, 100vw' -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Liste + image",
+  "class": "ns-sec-liste",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "cote", "label": "Image à", "options": [{ "value": "droite", "label": "Droite" }, { "value": "gauche", "label": "Gauche" }], "default": "droite" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Ce qui fait la différence" },
+    { "type": "richtext", "id": "texte", "label": "Texte" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton" },
+    { "type": "url", "id": "lien", "label": "Lien du bouton" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "select", "id": "icone", "label": "Icône", "options": [
+        { "value": "coeur", "label": "Cœur" }, { "value": "casque", "label": "Service client" }, { "value": "promesse", "label": "Validé" },
+        { "value": "mousse", "label": "Mousse" }, { "value": "lavable", "label": "Lavable" }, { "value": "camion", "label": "Livraison" },
+        { "value": "retour", "label": "Retour" }, { "value": "lune", "label": "Sommeil" }, { "value": "patte", "label": "Patte" },
+        { "value": "regle", "label": "Taille" }, { "value": "bouclier", "label": "Sécurité" }, { "value": "cadeau", "label": "Cadeau" }
+      ], "default": "coeur" },
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Un vrai soutien" },
+      { "type": "textarea", "id": "texte", "label": "Texte" }
+    ] }
+  ]
+}
+{% endschema %}

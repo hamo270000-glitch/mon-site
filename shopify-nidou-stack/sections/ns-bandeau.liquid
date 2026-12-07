@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-bandeau ns-fond--{{ s.fond }}" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env ns-bandeau__in" data-ns-reveal>
+    <h2 class="ns-h2">{{ s.titre }}</h2>
+    {%- if s.texte != blank -%}<div class="ns-texte">{{ s.texte }}</div>{%- endif -%}
+    {%- if s.bouton != blank -%}<a href="{{ s.lien | default: '#' }}" class="ns-btn {% if s.fond == 'noir' %}ns-btn--gris{% else %}ns-btn--noir{% endif %}">{{ s.bouton }}{% render 'ns-icone', nom: 'fleche' %}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Bandeau texte",
+  "class": "ns-sec-bandeau",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Le confort de ton chien, sans compromis" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Chaque panier est pensé pour soutenir son corps et durer.</p>" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "default": "Comment c'est fait" },
+    { "type": "url", "id": "lien", "label": "Lien du bouton" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "noir", "label": "Noir" }, { "value": "gris", "label": "Gris clair" }, { "value": "blanc", "label": "Blanc" }], "default": "noir" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72 }
+  ]
+}
+{% endschema %}

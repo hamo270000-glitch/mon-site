@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env" data-ns-carrousel>
+    <div class="ns-tete"><h2 class="ns-h2">{{ s.titre }}</h2></div>
+    <ul class="ns-piste ns-piste--avis" data-ns-piste>
+      {%- for block in section.blocks -%}
+        <li class="ns-avis" {{ block.shopify_attributes }}>
+          <p class="ns-etoiles" aria-label="{{ block.settings.note }} sur 5">{%- for i in (1..5) -%}<span class="{% if i <= block.settings.note %}is-plein{% endif %}">★</span>{%- endfor -%}</p>
+          <p class="ns-avis__nom">{{ block.settings.nom }}</p>
+          <p class="ns-avis__txt">« {{ block.settings.texte }} »</p>
+          {%- if block.settings.date != blank -%}<p class="ns-avis__date">{{ block.settings.date }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Stack – Avis clients",
+  "class": "ns-sec-avis",
+  "settings": [
+    { "type": "paragraph", "content": "Ajoute uniquement de vrais avis de clients. Tant qu'il n'y a aucun avis, la section ne s'affiche pas." },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Ils l'ont adopté" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "gris", "label": "Gris clair" }, { "value": "blanc", "label": "Blanc" }, { "value": "noir", "label": "Noir" }], "default": "gris" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "avis", "name": "Avis", "settings": [
+      { "type": "range", "id": "note", "label": "Note", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "text", "id": "nom", "label": "Prénom et initiale", "default": "Prénom N." },
+      { "type": "textarea", "id": "texte", "label": "Avis", "default": "Copie ici l'avis exact de ton client." },
+      { "type": "text", "id": "date", "label": "Date" }
+    ] }
+  ]
+}
+{% endschema %}

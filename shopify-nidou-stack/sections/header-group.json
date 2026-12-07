@@ -1,0 +1,62 @@
+{
+  "type": "header",
+  "name": "Stack en-tête",
+  "sections": {
+    "annonce": {
+      "type": "ns-annonce",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "texte": "Livraison suivie sur toutes les commandes"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "texte": "14 jours pour changer d'avis"
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "texte": "Housse déhoussable, lavable en machine"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3"
+      ],
+      "settings": {
+        "vitesse": 5
+      }
+    },
+    "entete": {
+      "type": "ns-header",
+      "settings": {
+        "logo_texte": "NIDOU",
+        "logo_sous": "Couchage pour chiens",
+        "menu": "menu-chien",
+        "logo_hauteur": 34,
+        "menu_texte": "Une question ? On te répond sous 24 h."
+      }
+    },
+    "panier": {
+      "type": "ns-panier",
+      "settings": {
+        "seuil": 0,
+        "collection": "paniers-chien",
+        "suggestions_titre": "Tu aimeras aussi",
+        "code_promo": true,
+        "logos": true
+      }
+    }
+  },
+  "order": [
+    "annonce",
+    "entete",
+    "panier"
+  ]
+}

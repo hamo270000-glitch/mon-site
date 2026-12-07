@@ -1,0 +1,53 @@
+{%- assign s = section.settings -%}
+<section class="ns-hero ns-hero--{{ s.texte_couleur }}" style="--h: {{ s.hauteur }}svh; --voile: {{ s.voile | divided_by: 100.0 }}">
+  <div class="ns-hero__fond">
+    {%- if s.image != blank -%}
+      {%- if s.image_mobile != blank -%}
+        <picture>
+          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 900 }}">
+          {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '900, 1400, 2000, 2400', alt: s.image.alt }}
+        </picture>
+      {%- else -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '900, 1400, 2000, 2400', alt: s.image.alt }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="ns-hero__degrade"></div>
+    {%- endif -%}
+  </div>
+  <div class="ns-hero__contenu ns-env">
+    <div class="ns-hero__bloc" data-ns-reveal>
+      {%- if s.surtitre != blank -%}<p class="ns-hero__sur">{{ s.surtitre }}</p>{%- endif -%}
+      <h1 class="ns-hero__titre">{{ s.titre }}</h1>
+      {%- if s.texte != blank -%}<div class="ns-hero__texte">{{ s.texte }}</div>{%- endif -%}
+      {%- if s.bouton != blank -%}<a href="{{ s.lien | default: routes.all_products_collection_url }}" class="ns-btn ns-btn--blanc">{{ s.bouton }}</a>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ns-hero__garanties">
+          {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'ns-icone', nom: 'promesse' %}{{ block.settings.texte }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Bannière",
+  "class": "ns-sec-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (ordinateur)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (téléphone, facultatif)" },
+    { "type": "text", "id": "surtitre", "label": "Petit texte au-dessus", "default": "Paniers orthopédiques · du S au XXL" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Il dort mieux. Il bouge mieux." },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Une mousse à mémoire de forme qui soulage ses hanches et ses articulations.</p>" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "default": "Découvrir les paniers" },
+    { "type": "url", "id": "lien", "label": "Lien du bouton" },
+    { "type": "select", "id": "texte_couleur", "label": "Couleur du texte", "options": [{ "value": "clair", "label": "Blanc" }, { "value": "fonce", "label": "Noir" }], "default": "clair" },
+    { "type": "range", "id": "voile", "label": "Voile sombre sur l'image", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30 },
+    { "type": "range", "id": "hauteur", "label": "Hauteur (en % de l'écran)", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 75 }
+  ],
+  "blocks": [
+    { "type": "garantie", "name": "Garantie", "settings": [{ "type": "text", "id": "texte", "label": "Texte", "default": "Livraison suivie" }] }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

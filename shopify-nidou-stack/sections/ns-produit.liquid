@@ -1,0 +1,158 @@
+{%- liquid
+  assign s = section.settings
+  assign v = product.selected_or_first_available_variant
+-%}
+<section class="ns-produit" data-ns-produit data-url="{{ product.url }}">
+  <div class="ns-env ns-produit__grille">
+    <div class="ns-produit__galerie">
+      <div class="ns-galerie" data-ns-galerie>
+        <ul class="ns-galerie__piste" data-ns-galerie-piste>
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              <li>{{ media | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600', alt: media.alt }}</li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              {%- capture dessin -%}product-{{ i }}{%- endcapture -%}
+              <li><div class="ns-ph">{{ dessin | placeholder_svg_tag: 'ns-ph__svg' }}<span class="ns-ph__txt">Photo {{ i }} à venir</span></div></li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        {%- if s.badge != blank -%}<span class="ns-badge ns-galerie__badge">{{ s.badge }}</span>{%- endif -%}
+        <button type="button" class="ns-fleche ns-fleche--g" aria-label="Photo précédente" data-ns-galerie-prec>{% render 'ns-icone', nom: 'gauche' %}</button>
+        <button type="button" class="ns-fleche ns-fleche--d" aria-label="Photo suivante" data-ns-galerie-suiv>{% render 'ns-icone', nom: 'droite' %}</button>
+      </div>
+      <ul class="ns-vignettes" data-ns-vignettes>
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media -%}
+            <li><button type="button" aria-label="Voir la photo {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            {%- capture dessin -%}product-{{ i }}{%- endcapture -%}
+            <li><button type="button" aria-label="Voir la photo {{ i }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ dessin | placeholder_svg_tag: 'ns-ph__svg' }}</button></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+
+    <div class="ns-produit__infos">
+      <nav class="ns-fil" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a><span>/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>{% endif %}<span aria-current="page">{{ product.title }}</span></nav>
+      <h1 class="ns-produit__titre">{{ product.title }}</h1>
+      <p class="ns-produit__prix">
+        <span data-ns-prix>{{ v.price | money }}</span>
+        <s data-ns-prix-barre {% unless v.compare_at_price > v.price %}hidden{% endunless %}>{{ v.compare_at_price | money }}</s>
+      </p>
+
+      {%- if product.description != blank -%}
+        <div class="ns-produit__desc" data-ns-desc>
+          <div class="ns-produit__desc-in">{{ product.description }}</div>
+          <button type="button" class="ns-lien" data-ns-desc-btn>Voir plus</button>
+        </div>
+      {%- endif -%}
+
+      {%- assign avantages = section.blocks | where: 'type', 'avantage' -%}
+      {%- if avantages.size > 0 -%}
+        <ul class="ns-avantages">
+          {%- for block in avantages -%}<li {{ block.shopify_attributes }}>{% render 'ns-icone', nom: 'check' %}{{ block.settings.texte }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'ns-produit__form' -%}
+        <input type="hidden" name="id" value="{{ v.id }}" data-ns-variante>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset class="ns-options" data-ns-option>
+              <legend>{{ option.name }} : <strong data-ns-option-val>{{ option.selected_value }}</strong></legend>
+              <div class="ns-options__liste">
+                {%- for value in option.values -%}
+                  <label class="ns-pastille">
+                    <input type="radio" name="ns-opt-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="ns-achat">
+          <div class="ns-qte">
+            <button type="button" aria-label="Moins" data-ns-qte="-1">−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantité">
+            <button type="button" aria-label="Plus" data-ns-qte="1">+</button>
+          </div>
+          <button type="submit" class="ns-btn ns-btn--noir ns-btn--plein" data-ns-ajouter {% unless v.available %}disabled{% endunless %}>
+            <span data-ns-ajouter-txt>{% if v.available %}{{ s.bouton }}{% else %}Bientôt de retour{% endif %}</span>
+            <span class="ns-ajouter__prix">|&nbsp;<span data-ns-prix>{{ v.price | money }}</span></span>
+          </button>
+        </div>
+      {%- endform -%}
+
+      {%- if s.livraison_min > 0 -%}
+        <p class="ns-livraison" data-ns-livraison data-min="{{ s.livraison_min }}" data-max="{{ s.livraison_max }}">
+          {% render 'ns-icone', nom: 'camion' %}<span>{{ s.livraison_texte }} <strong data-ns-livraison-dates>…</strong></span>
+        </p>
+      {%- endif -%}
+
+      {%- if s.logos -%}
+        <div class="ns-paiements ns-paiements--produit">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'ns-paiements__logo' }}{%- endfor -%}</div>
+      {%- endif -%}
+
+      <div class="ns-onglets">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'onglet' -%}
+            <details class="ns-q" {{ block.shopify_attributes }}>
+              <summary><span>{{ block.settings.titre }}</span><i aria-hidden="true"></i></summary>
+              <div class="ns-q__rep">{{ block.settings.contenu }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- assign garanties = section.blocks | where: 'type', 'garantie' -%}
+      {%- if garanties.size > 0 -%}
+        <ul class="ns-garanties">
+          {%- for block in garanties -%}<li {{ block.shopify_attributes }}>{% render 'ns-icone', nom: block.settings.icone %}<span>{{ block.settings.texte }}</span></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="ns-barre" data-ns-barre aria-hidden="true">
+    <div class="ns-barre__info"><strong>{{ product.title }}</strong><span data-ns-prix>{{ v.price | money }}</span></div>
+    <button type="button" class="ns-btn ns-btn--noir" tabindex="-1" data-ns-barre-btn>{{ s.bouton }}</button>
+  </div>
+
+  <script type="application/json" data-ns-variantes>{{ product.variants | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Fiche produit",
+  "class": "ns-sec-produit",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge sur la photo (facultatif)" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "default": "Ajouter au panier" },
+    { "type": "header", "content": "Date de livraison estimée" },
+    { "type": "text", "id": "livraison_texte", "label": "Texte", "default": "Livré entre le" },
+    { "type": "range", "id": "livraison_min", "label": "Délai minimum (jours ouvrés). 0 = caché", "min": 0, "max": 30, "step": 1, "default": 5 },
+    { "type": "range", "id": "livraison_max", "label": "Délai maximum (jours ouvrés)", "min": 1, "max": 40, "step": 1, "default": 10 },
+    { "type": "checkbox", "id": "logos", "label": "Logos de paiement", "default": true }
+  ],
+  "blocks": [
+    { "type": "avantage", "name": "Avantage (✓)", "settings": [{ "type": "text", "id": "texte", "label": "Texte", "default": "Mousse à mémoire de forme" }] },
+    { "type": "onglet", "name": "Onglet déroulant", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Livraison et retours" },
+      { "type": "richtext", "id": "contenu", "label": "Contenu", "default": "<p>Livraison suivie. Tu as 14 jours après réception pour changer d'avis.</p>" }
+    ] },
+    { "type": "garantie", "name": "Garantie (icône)", "settings": [
+      { "type": "select", "id": "icone", "label": "Icône", "options": [
+        { "value": "retour", "label": "Retour" }, { "value": "promesse", "label": "Validé" }, { "value": "bouclier", "label": "Sécurité" },
+        { "value": "camion", "label": "Livraison" }, { "value": "lavable", "label": "Lavable" }, { "value": "mousse", "label": "Mousse" }, { "value": "casque", "label": "Service client" }
+      ], "default": "retour" },
+      { "type": "text", "id": "texte", "label": "Texte", "default": "14 jours pour changer d'avis" }
+    ] }
+  ]
+}
+{% endschema %}

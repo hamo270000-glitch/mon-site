@@ -1,0 +1,79 @@
+{%- assign s = section.settings -%}
+<header class="ns-header" data-ns-header>
+  <div class="ns-header__in ns-env">
+    <div class="ns-header__gauche">
+      <button class="ns-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ns-menu" data-ns-burger><span></span><span></span><span></span></button>
+      <nav class="ns-nav" aria-label="Menu principal">
+        <ul>
+          {%- for link in s.menu.links -%}
+            <li class="{% if link.links.size > 0 %}ns-nav__deroule{% endif %}">
+              <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}{% if link.links.size > 0 %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>{% endif %}</a>
+              {%- if link.links.size > 0 -%}
+                <ul class="ns-nav__sous">
+                  {%- for sous in link.links -%}<li><a href="{{ sous.url }}">{{ sous.title }}</a></li>{%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+
+    <a class="ns-logo" href="{{ routes.root_url }}">
+      {%- if s.logo != blank -%}
+        {%- capture ns_style -%}height: {{ s.logo_hauteur }}px{%- endcapture -%}
+        {{ s.logo | image_url: width: 500 | image_tag: class: 'ns-logo__img', style: ns_style, alt: shop.name }}
+      {%- else -%}
+        <span class="ns-logo__mot">{{ s.logo_texte | default: shop.name }}</span>
+        {%- if s.logo_sous != blank -%}<span class="ns-logo__sous">{{ s.logo_sous }}</span>{%- endif -%}
+      {%- endif -%}
+    </a>
+
+    <div class="ns-header__droite">
+      <a href="{{ routes.search_url }}" class="ns-ico-btn" aria-label="Rechercher">{% render 'ns-icone', nom: 'loupe' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="ns-ico-btn ns-ico-btn--compte" aria-label="Mon compte">{% render 'ns-icone', nom: 'compte' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="ns-ico-btn ns-sac" aria-label="Panier" data-ns-ouvrir-panier>
+        {% render 'ns-icone', nom: 'sac' %}
+        <span class="ns-sac__nb" data-ns-panier-nb {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="ns-menu" id="ns-menu" hidden data-ns-menu>
+  <div class="ns-menu__fond" data-ns-menu-fermer></div>
+  <div class="ns-menu__panneau" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="ns-menu__haut">
+      <span class="ns-logo__mot">{{ s.logo_texte | default: shop.name }}</span>
+      <button type="button" class="ns-ico-btn" aria-label="Fermer le menu" data-ns-menu-fermer>{% render 'ns-icone', nom: 'croix' %}</button>
+    </div>
+    <ul class="ns-menu__liens">
+      {%- for link in s.menu.links -%}
+        <li>
+          <a href="{{ link.url }}">{{ link.title }}{% render 'ns-icone', nom: 'droite' %}</a>
+          {%- if link.links.size > 0 -%}
+            <ul>{%- for sous in link.links -%}<li><a href="{{ sous.url }}">{{ sous.title }}</a></li>{%- endfor -%}</ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.menu_texte != blank -%}<p class="ns-menu__bas">{{ s.menu_texte }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Stack – En-tête",
+  "class": "ns-sec-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (image)" },
+    { "type": "range", "id": "logo_hauteur", "label": "Hauteur du logo image", "min": 20, "max": 70, "step": 2, "unit": "px", "default": 34 },
+    { "type": "text", "id": "logo_texte", "label": "Logo texte (si pas d'image)", "default": "NIDOU" },
+    { "type": "text", "id": "logo_sous", "label": "Petit texte sous le logo", "default": "Couchage pour chiens" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "menu_texte", "label": "Texte en bas du menu téléphone", "default": "Une question ? On te répond sous 24 h." }
+  ]
+}
+{% endschema %}

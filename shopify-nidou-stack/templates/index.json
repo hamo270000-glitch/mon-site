@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "banniere": {
+      "type": "ns-hero",
+      "blocks": {
+        "garantie_1": {
+          "type": "garantie",
+          "settings": {
+            "texte": "Housse lavable en machine"
+          }
+        },
+        "garantie_2": {
+          "type": "garantie",
+          "settings": {
+            "texte": "14 jours pour changer d'avis"
+          }
+        }
+      },
+      "block_order": [
+        "garantie_1",
+        "garantie_2"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/nidou-heros-samoyede.jpg",
+        "image_mobile": "shopify://shop_images/nidou-heros-samoyede-mobile.jpg",
+        "surtitre": "Paniers orthopédiques · du S au XXL",
+        "titre": "Il dort mieux. Il bouge mieux.",
+        "texte": "<p>Une mousse à mémoire de forme qui soulage ses hanches et ses articulations.</p>",
+        "bouton": "Découvrir les paniers",
+        "lien": "shopify://collections/paniers-chien",
+        "texte_couleur": "clair",
+        "voile": 30,
+        "hauteur": 75
+      }
+    },
+    "produits": {
+      "type": "ns-produits",
+      "settings": {
+        "titre": "Nos paniers orthopédiques",
+        "texte": "<p>Mousse à mémoire de forme, housse déhoussable, du S au XXL.</p>",
+        "collection": "paniers-chien",
+        "nombre": 8,
+        "lien_texte": "Tout voir",
+        "fond": "blanc",
+        "espace_haut": 64,
+        "espace_bas": 64
+      }
+    },
+    "bandeau": {
+      "type": "ns-bandeau",
+      "settings": {
+        "titre": "Le confort de ton chien, sans compromis",
+        "texte": "<p>Chaque panier est pensé pour soutenir son corps, nuit après nuit.</p><p><strong>Notre promesse :</strong> des matériaux choisis pour durer, et une housse qui se lave facilement.</p>",
+        "bouton": "Guide des tailles",
+        "lien": "shopify://pages/guide-des-tailles",
+        "fond": "noir",
+        "espace": 72
+      }
+    },
+    "difference": {
+      "type": "ns-liste-image",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icone": "mousse",
+            "titre": "Une mousse qui soutient",
+            "texte": "La mousse à mémoire de forme épouse son corps et soulage ses articulations."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icone": "lavable",
+            "titre": "Une housse qui se lave",
+            "texte": "Elle se retire avec sa fermeture éclair et passe en machine."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icone": "casque",
+            "titre": "Un vrai service client",
+            "texte": "Une question sur la taille ? On te répond sous 24 h ouvrées."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "titre": "Ce qui fait la différence",
+        "bouton": "Voir les paniers",
+        "lien": "shopify://collections/paniers-chien",
+        "cote": "droite",
+        "fond": "blanc",
+        "espace_haut": 72,
+        "espace_bas": 32
+      }
+    },
+    "chiffres": {
+      "type": "ns-chiffres",
+      "blocks": {
+        "chiffre_1": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 5,
+            "suffixe": "",
+            "texte": "tailles, du S au XXL"
+          }
+        },
+        "chiffre_2": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 30,
+            "suffixe": "°C",
+            "texte": "lavage de la housse en machine"
+          }
+        },
+        "chiffre_3": {
+          "type": "chiffre",
+          "settings": {
+            "valeur": 14,
+            "suffixe": "j",
+            "texte": "pour changer d'avis"
+          }
+        }
+      },
+      "block_order": [
+        "chiffre_1",
+        "chiffre_2",
+        "chiffre_3"
+      ],
+      "settings": {
+        "titre": "Nidou en chiffres",
+        "bouton": "Choisir ma taille",
+        "lien": "shopify://pages/guide-des-tailles",
+        "cote": "gauche",
+        "fond": "blanc",
+        "espace_haut": 32,
+        "espace_bas": 72
+      }
+    },
+    "avis": {
+      "type": "ns-avis",
+      "disabled": true,
+      "settings": {
+        "titre": "Ils l'ont adopté",
+        "fond": "gris",
+        "espace": 64
+      }
+    },
+    "newsletter": {
+      "type": "ns-newsletter",
+      "settings": {
+        "titre": "Inscris-toi à la newsletter",
+        "texte": "<p>Conseils pour le sommeil de ton chien et nouveautés, une à deux fois par mois.</p>",
+        "espace": 48
+      }
+    }
+  },
+  "order": [
+    "banniere",
+    "produits",
+    "bandeau",
+    "difference",
+    "chiffres",
+    "avis",
+    "newsletter"
+  ]
+}

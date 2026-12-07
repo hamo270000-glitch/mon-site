@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<section class="ns-s" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env">
+    <div class="ns-aide" data-ns-reveal>
+      {% render 'ns-icone', nom: 'casque', classe: 'ns-aide__ico' %}
+      <div class="ns-aide__txt">
+        <h2 class="ns-h3">{{ s.titre }}</h2>
+        {%- if s.texte != blank -%}<p>{{ s.texte }}</p>{%- endif -%}
+      </div>
+      <div class="ns-aide__btns">
+        {%- if s.bouton_1 != blank -%}<a href="{{ s.lien_1 | default: '#' }}" class="ns-btn ns-btn--noir">{{ s.bouton_1 }}</a>{%- endif -%}
+        {%- if s.bouton_2 != blank -%}<a href="{{ s.lien_2 | default: '#' }}" class="ns-btn ns-btn--ligne">{{ s.bouton_2 }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Besoin d'aide",
+  "class": "ns-sec-aide",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Besoin d'aide ?" },
+    { "type": "text", "id": "texte", "label": "Texte", "default": "Une question sur la taille ou la livraison ? On te répond sous 24 h ouvrées." },
+    { "type": "text", "id": "bouton_1", "label": "Bouton 1", "default": "Nous écrire" },
+    { "type": "url", "id": "lien_1", "label": "Lien bouton 1" },
+    { "type": "text", "id": "bouton_2", "label": "Bouton 2", "default": "Guide des tailles" },
+    { "type": "url", "id": "lien_2", "label": "Lien bouton 2" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 32 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env ns-faq">
+    <h2 class="ns-h2">{{ s.titre }}</h2>
+    <div class="ns-faq__liste">
+      {%- for block in section.blocks -%}
+        <details class="ns-q" {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.question }}</span><i aria-hidden="true"></i></summary>
+          <div class="ns-q__rep">{{ block.settings.reponse }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Questions",
+  "class": "ns-sec-faq",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Questions fréquentes" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }], "default": "blanc" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Ta question ?" },
+      { "type": "richtext", "id": "reponse", "label": "Réponse", "default": "<p>La réponse.</p>" }
+    ] }
+  ]
+}
+{% endschema %}

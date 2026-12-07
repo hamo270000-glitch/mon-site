@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="ns-env ns-duo ns-duo--{{ s.cote }}">
+    <div class="ns-duo__texte" data-ns-reveal>
+      <h2 class="ns-h2">{{ s.titre }}</h2>
+      <ul class="ns-chiffres">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><span class="ns-chiffres__val" data-ns-compte="{{ block.settings.valeur }}">{{ block.settings.valeur }}</span><span class="ns-chiffres__suf">{{ block.settings.suffixe }}</span><p>{{ block.settings.texte }}</p></li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.note != blank -%}<p class="ns-note">{{ s.note }}</p>{%- endif -%}
+      {%- if s.bouton != blank -%}<a href="{{ s.lien | default: '#' }}" class="ns-btn ns-btn--gris">{{ s.bouton }}</a>{%- endif -%}
+    </div>
+    <div class="ns-duo__media" data-ns-reveal>
+      {%- render 'ns-image', image: s.image, dessin: 'lifestyle-2', largeur: 1400, tailles: '(min-width: 990px) 50vw, 100vw' -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Chiffres + image",
+  "class": "ns-sec-chiffres",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "cote", "label": "Image à", "options": [{ "value": "gauche", "label": "Gauche" }, { "value": "droite", "label": "Droite" }], "default": "gauche" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "En chiffres" },
+    { "type": "text", "id": "note", "label": "Petite note sous les chiffres" },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton" },
+    { "type": "url", "id": "lien", "label": "Lien du bouton" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "chiffre", "name": "Chiffre", "settings": [
+      { "type": "number", "id": "valeur", "label": "Nombre", "default": 5 },
+      { "type": "text", "id": "suffixe", "label": "Après le nombre (%, kg, jours…)" },
+      { "type": "text", "id": "texte", "label": "Explication", "default": "tailles, du S au XXL" }
+    ] }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

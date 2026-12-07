@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env">
+    <div class="ns-tete ns-tete--centre">
+      <div>
+        <h2 class="ns-h2">{{ s.titre }}</h2>
+        {%- if s.texte != blank -%}<div class="ns-texte">{{ s.texte }}</div>{%- endif -%}
+      </div>
+    </div>
+    <div class="ns-etapes">
+      <div class="ns-etapes__media" data-ns-reveal>
+        {%- render 'ns-image', image: s.image, dessin: 'lifestyle-1', largeur: 1400, tailles: '(min-width: 990px) 50vw, 100vw' -%}
+      </div>
+      <ol class="ns-etapes__liste">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }} data-ns-reveal>
+            <span class="ns-etapes__num">{{ forloop.index }}</span>
+            <div><h3>{{ block.settings.titre }}</h3><p>{{ block.settings.texte }}</p></div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Étapes",
+  "class": "ns-sec-etapes",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Comment ça marche" },
+    { "type": "richtext", "id": "texte", "label": "Texte" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "etape", "name": "Étape", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Étape" },
+      { "type": "textarea", "id": "texte", "label": "Texte" }
+    ] }
+  ],
+  "max_blocks": 5
+}
+{% endschema %}

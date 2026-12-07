@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": {
+      "type": "ns-collection",
+      "settings": {
+        "mot": "paniers",
+        "par_page": 24,
+        "colonnes": "4"
+      }
+    },
+    "aide": {
+      "type": "ns-aide",
+      "settings": {
+        "titre": "Besoin d'aide pour choisir ?",
+        "texte": "Mesure ton chien allongé et ajoute 15 à 20 cm. On peut aussi te conseiller.",
+        "bouton_1": "Guide des tailles",
+        "lien_1": "shopify://pages/guide-des-tailles",
+        "bouton_2": "Nous écrire",
+        "lien_2": "shopify://pages/contact",
+        "espace": 24
+      }
+    },
+    "newsletter": {
+      "type": "ns-newsletter",
+      "settings": {
+        "titre": "Inscris-toi à la newsletter",
+        "texte": "<p>Conseils pour le sommeil de ton chien et nouveautés.</p>",
+        "espace": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "aide",
+    "newsletter"
+  ]
+}

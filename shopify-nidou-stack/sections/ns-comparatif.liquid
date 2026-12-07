@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace }}px; --pb: {{ s.espace }}px">
+  <div class="ns-env ns-comp" data-ns-reveal>
+    <h2 class="ns-h2">{{ s.titre }}</h2>
+    <div class="ns-comp__tableau" role="table" aria-label="{{ s.titre | escape }}">
+      <div class="ns-comp__ligne ns-comp__ligne--tete" role="row">
+        <span role="columnheader"></span>
+        <span role="columnheader" class="ns-comp__nous">{{ s.nous }}</span>
+        <span role="columnheader">{{ s.eux }}</span>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="ns-comp__ligne" role="row" {{ block.shopify_attributes }}>
+          <span role="rowheader">{{ block.settings.critere }}</span>
+          <span role="cell" class="ns-comp__nous">{%- if block.settings.nous -%}<span class="ns-comp__oui">{% render 'ns-icone', nom: 'check' %}<span class="ns-vh">Oui</span></span>{%- else -%}<span class="ns-comp__non">{% render 'ns-icone', nom: 'croix' %}<span class="ns-vh">Non</span></span>{%- endif -%}</span>
+          <span role="cell">{%- if block.settings.eux -%}<span class="ns-comp__oui">{% render 'ns-icone', nom: 'check' %}<span class="ns-vh">Oui</span></span>{%- else -%}<span class="ns-comp__non">{% render 'ns-icone', nom: 'croix' %}<span class="ns-vh">Non</span></span>{%- endif -%}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.bouton != blank -%}<a href="#" class="ns-btn ns-btn--noir" data-ns-vers-achat>{{ s.bouton }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Comparatif",
+  "class": "ns-sec-comp",
+  "settings": [
+    { "type": "paragraph", "content": "Ne mets que ce qui est vrai et confirmé par ton fournisseur." },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Pourquoi choisir Nidou ?" },
+    { "type": "text", "id": "nous", "label": "Colonne 1", "default": "Nidou" },
+    { "type": "text", "id": "eux", "label": "Colonne 2", "default": "Panier classique" },
+    { "type": "text", "id": "bouton", "label": "Bouton (remonte à « Ajouter au panier »)", "default": "Choisir ma taille" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace", "label": "Espace haut et bas", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "ligne", "name": "Ligne", "settings": [
+      { "type": "text", "id": "critere", "label": "Critère", "default": "Housse lavable en machine" },
+      { "type": "checkbox", "id": "nous", "label": "Oui pour la colonne 1", "default": true },
+      { "type": "checkbox", "id": "eux", "label": "Oui pour la colonne 2", "default": false }
+    ] }
+  ]
+}
+{% endschema %}

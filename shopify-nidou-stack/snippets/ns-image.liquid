@@ -1,0 +1,13 @@
+{%- comment -%}
+  Image ou emplacement « Photo à venir ».
+  Paramètres : image, largeur (défaut 1400), dessin (placeholder Shopify), classe, tailles
+{%- endcomment -%}
+{%- assign largeur = largeur | default: 1400 -%}
+{%- if image != blank -%}
+  {{ image | image_url: width: largeur | image_tag: loading: 'lazy', class: classe, sizes: tailles, alt: image.alt }}
+{%- else -%}
+  <div class="ns-ph {{ classe }}">
+    {{ dessin | default: 'image' | placeholder_svg_tag: 'ns-ph__svg' }}
+    <span class="ns-ph__txt">Photo à venir</span>
+  </div>
+{%- endif -%}

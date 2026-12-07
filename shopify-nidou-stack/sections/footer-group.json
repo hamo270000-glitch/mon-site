@@ -1,0 +1,66 @@
+{
+  "type": "footer",
+  "name": "Stack pied de page",
+  "sections": {
+    "reassurance": {
+      "type": "ns-reassurance",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icone": "camion",
+            "titre": "Livraison suivie",
+            "texte": "Numéro de suivi dès l'envoi"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icone": "cadenas",
+            "titre": "Paiement sécurisé",
+            "texte": "Carte, Apple Pay, PayPal…"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icone": "retour",
+            "titre": "14 jours",
+            "texte": "Pour changer d'avis"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icone": "casque",
+            "titre": "Service client",
+            "texte": "Réponse sous 24 h ouvrées"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "fond": "noir"
+      }
+    },
+    "pied": {
+      "type": "ns-footer",
+      "settings": {
+        "logo_texte": "NIDOU",
+        "menu_1": "menu-chien",
+        "menu_2": "aide",
+        "news_titre": "La lettre Nidou",
+        "news_texte": "Conseils et nouveautés, une à deux fois par mois."
+      }
+    }
+  },
+  "order": [
+    "reassurance",
+    "pied"
+  ]
+}

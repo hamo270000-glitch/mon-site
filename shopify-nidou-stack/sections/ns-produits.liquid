@@ -1,0 +1,48 @@
+{%- assign s = section.settings -%}
+<section class="ns-s ns-fond--{{ s.fond }}" style="--pt: {{ s.espace_haut }}px; --pb: {{ s.espace_bas }}px">
+  <div class="ns-env" data-ns-carrousel>
+    <div class="ns-tete">
+      <div>
+        <h2 class="ns-h2">{{ s.titre }}</h2>
+        {%- if s.texte != blank -%}<div class="ns-texte">{{ s.texte }}</div>{%- endif -%}
+      </div>
+      {%- if s.lien_texte != blank and s.collection != blank -%}
+        <a href="{{ s.collection.url }}" class="ns-btn ns-btn--ligne ns-btn--petit">{{ s.lien_texte }}{% render 'ns-icone', nom: 'fleche' %}</a>
+      {%- endif -%}
+    </div>
+    <div class="ns-carrousel">
+      <button type="button" class="ns-fleche ns-fleche--g" aria-label="Précédent" data-ns-prec>{% render 'ns-icone', nom: 'gauche' %}</button>
+      <ul class="ns-piste" data-ns-piste>
+        {%- if s.collection != blank and s.collection.products.size > 0 -%}
+          {%- for produit in s.collection.products limit: s.nombre -%}
+            {%- if forloop.first -%}{%- assign badge = s.badge -%}{%- else -%}{%- assign badge = '' -%}{%- endif -%}
+            {%- render 'ns-carte', produit: produit, badge: badge -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <li class="ns-carte"><div class="ns-carte__media"><div class="ns-ph">{{ 'product-1' | placeholder_svg_tag: 'ns-ph__svg' }}</div></div><p class="ns-carte__nom">Nom du produit</p><p class="ns-carte__prix">99,90 €</p></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      <button type="button" class="ns-fleche ns-fleche--d" aria-label="Suivant" data-ns-suiv>{% render 'ns-icone', nom: 'droite' %}</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stack – Produits",
+  "class": "ns-sec-produits",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Nos paniers orthopédiques" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Mousse à mémoire de forme, housse lavable, 5 tailles.</p>" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "nombre", "label": "Nombre de produits", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "text", "id": "badge", "label": "Badge sur le 1er produit (facultatif)" },
+    { "type": "text", "id": "lien_texte", "label": "Texte du bouton", "default": "Tout voir" },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "gris", "label": "Gris clair" }, { "value": "noir", "label": "Noir" }], "default": "blanc" },
+    { "type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ]
+}
+{% endschema %}

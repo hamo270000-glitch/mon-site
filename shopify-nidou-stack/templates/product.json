@@ -1,0 +1,268 @@
+{
+  "sections": {
+    "main": {
+      "type": "ns-produit",
+      "blocks": {
+        "avantage_1": {
+          "type": "avantage",
+          "settings": {
+            "texte": "Mousse à mémoire de forme"
+          }
+        },
+        "avantage_2": {
+          "type": "avantage",
+          "settings": {
+            "texte": "Housse déhoussable, lavable en machine"
+          }
+        },
+        "avantage_3": {
+          "type": "avantage",
+          "settings": {
+            "texte": "Livraison suivie"
+          }
+        },
+        "onglet_4": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Quelle taille choisir ?",
+            "contenu": "<p>Mesure ton chien allongé, du nez à la base de la queue, et ajoute 15 à 20 cm. En cas de doute, prends la taille au-dessus.</p>"
+          }
+        },
+        "onglet_5": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Entretien",
+            "contenu": "<p>La housse se retire et se lave en machine à 30 °C. Laisse-la sécher à l'air libre.</p>"
+          }
+        },
+        "onglet_6": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Livraison et retours",
+            "contenu": "<p>Livraison suivie : tu reçois un numéro de suivi dès l'envoi. Tu as 14 jours après réception pour changer d'avis.</p>"
+          }
+        },
+        "garantie_7": {
+          "type": "garantie",
+          "settings": {
+            "icone": "retour",
+            "texte": "14 jours pour changer d'avis"
+          }
+        },
+        "garantie_8": {
+          "type": "garantie",
+          "settings": {
+            "icone": "bouclier",
+            "texte": "Paiement sécurisé"
+          }
+        },
+        "garantie_9": {
+          "type": "garantie",
+          "settings": {
+            "icone": "casque",
+            "texte": "Réponse sous 24 h"
+          }
+        }
+      },
+      "block_order": [
+        "avantage_1",
+        "avantage_2",
+        "avantage_3",
+        "onglet_4",
+        "onglet_5",
+        "onglet_6",
+        "garantie_7",
+        "garantie_8",
+        "garantie_9"
+      ],
+      "settings": {
+        "bouton": "Ajouter au panier",
+        "livraison_texte": "Livré entre le",
+        "livraison_min": 5,
+        "livraison_max": 10,
+        "logos": true
+      }
+    },
+    "etapes": {
+      "type": "ns-etapes",
+      "blocks": {
+        "etape_1": {
+          "type": "etape",
+          "settings": {
+            "titre": "Choisis sa taille",
+            "texte": "Mesure ton chien allongé et ajoute 15 à 20 cm. Le guide des tailles t'aide."
+          }
+        },
+        "etape_2": {
+          "type": "etape",
+          "settings": {
+            "titre": "Commande en quelques clics",
+            "texte": "Paiement sécurisé par carte, Apple Pay ou PayPal."
+          }
+        },
+        "etape_3": {
+          "type": "etape",
+          "settings": {
+            "titre": "Il s'installe",
+            "texte": "Tu reçois ton numéro de suivi, puis ton chien découvre son nouveau panier."
+          }
+        }
+      },
+      "block_order": [
+        "etape_1",
+        "etape_2",
+        "etape_3"
+      ],
+      "settings": {
+        "titre": "Comment ça marche",
+        "fond": "gris",
+        "espace": 72
+      }
+    },
+    "avis": {
+      "type": "ns-avis",
+      "disabled": true,
+      "settings": {
+        "titre": "Ils l'ont adopté",
+        "fond": "blanc",
+        "espace": 64
+      }
+    },
+    "comparatif": {
+      "type": "ns-comparatif",
+      "blocks": {
+        "ligne_1": {
+          "type": "ligne",
+          "settings": {
+            "critere": "Mousse à mémoire de forme",
+            "nous": true,
+            "eux": false
+          }
+        },
+        "ligne_2": {
+          "type": "ligne",
+          "settings": {
+            "critere": "Housse déhoussable et lavable",
+            "nous": true,
+            "eux": false
+          }
+        },
+        "ligne_3": {
+          "type": "ligne",
+          "settings": {
+            "critere": "5 tailles, du S au XXL",
+            "nous": true,
+            "eux": false
+          }
+        },
+        "ligne_4": {
+          "type": "ligne",
+          "settings": {
+            "critere": "14 jours pour changer d'avis",
+            "nous": true,
+            "eux": false
+          }
+        }
+      },
+      "block_order": [
+        "ligne_1",
+        "ligne_2",
+        "ligne_3",
+        "ligne_4"
+      ],
+      "settings": {
+        "titre": "Pourquoi choisir Nidou ?",
+        "nous": "Nidou",
+        "eux": "Panier classique",
+        "bouton": "Choisir ma taille",
+        "fond": "blanc",
+        "espace": 72
+      }
+    },
+    "aide": {
+      "type": "ns-aide",
+      "settings": {
+        "titre": "Besoin d'aide ?",
+        "texte": "Une question sur la taille ou la livraison ? On te répond sous 24 h ouvrées.",
+        "bouton_1": "Nous écrire",
+        "lien_1": "shopify://pages/contact",
+        "bouton_2": "Guide des tailles",
+        "lien_2": "shopify://pages/guide-des-tailles",
+        "espace": 16
+      }
+    },
+    "faq": {
+      "type": "ns-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Quelle taille choisir ?",
+            "reponse": "<p>Mesure ton chien allongé, du nez à la base de la queue, et ajoute 15 à 20 cm. En cas de doute, prends la taille au-dessus.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "La housse passe-t-elle en machine ?",
+            "reponse": "<p>Oui : elle se retire grâce à sa fermeture éclair et se lave à 30 °C. La mousse, elle, ne se lave pas en machine.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Le panier convient-il à un chien âgé ?",
+            "reponse": "<p>Oui, la mousse à mémoire de forme soulage les articulations. Pour un chien qui a du mal à monter, choisis un modèle avec un côté bas.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Combien de temps pour la livraison ?",
+            "reponse": "<p>La date estimée est affichée sous le bouton « Ajouter au panier ». Tu reçois un numéro de suivi dès l'envoi.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Et si le panier ne me convient pas ?",
+            "reponse": "<p>Tu as 14 jours après réception pour changer d'avis et nous le retourner.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "titre": "Questions fréquentes",
+        "fond": "blanc",
+        "espace": 64
+      }
+    },
+    "produits": {
+      "type": "ns-produits",
+      "settings": {
+        "titre": "Tu aimeras aussi",
+        "collection": "paniers-chien",
+        "nombre": 8,
+        "lien_texte": "Tout voir",
+        "fond": "gris",
+        "espace_haut": 64,
+        "espace_bas": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "etapes",
+    "avis",
+    "comparatif",
+    "aide",
+    "faq",
+    "produits"
+  ]
+}
