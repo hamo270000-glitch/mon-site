@@ -28,3 +28,6 @@ Vercel → projet `nidou` → **Storage** → le magasin Blob → dossier `comma
 
 ## Paiement
 Le site ne prend pas encore de paiement en ligne. Après chaque commande reçue, envoyer au client sous 24 h ouvrées un **lien de paiement sécurisé** (par ex. lien Stripe, PayPal ou Shopify), puis expédier dès réception du paiement. (28/11/2026 : l'utilisateur a remplacé la pré-commande par la commande directe car les produits sont disponibles.)
+
+## Direction artistique
+`brand/DA-nidou.html` (8 décembre 2026) : livret de DA tiré de l'analyse de 11 concurrents (prix, couleurs, polices, accroches) et des recherches Google France (Semrush). Palette lin #F3ECE1, sable #E4D5BF, caramel #9C5E2E, cacao #33261D, bleu nuit #2E3A55 ; titres Marcellus, textes Instrument Sans ; boutons pilule ; pas de prix barrés ; signe distinctif : la coupe du panier. Trois variantes numérotées, la n° 1 « Nid chaud » est recommandée. Ce dossier n'est pas publié par `build.mjs`.
