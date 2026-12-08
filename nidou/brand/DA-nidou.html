@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DA Nidou</title>
+<meta name="claude:search" content="Livret de direction artistique pour une boutique de paniers orthopédiques pour chien, appuyé sur l'analyse de 11 concurrents et des volumes de recherche Google France. On y lit les prix, couleurs et polices du marché, puis la palette, la typographie, les boutons, le ton et trois variantes numérotées à choisir. Tons lin, caramel et bleu nuit, façon nuancier de tapissier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and warm: a brand book for a premium dog-bed shop
+   IDEA an upholsterer's swatch book: fabric samples, cut foam, labelled tabs
+   PICTURE the market price range chart with Nidou placed in the gap, then a foam cross-section
+   COLOUR lin ground, cacao ink, caramel lead, bleu nuit support (Nidou's validated beige & caramel)
+   TYPE Marcellus display + Instrument Sans text (already on the live site)
+   LAYOUT finding + figures left, price chart right on laptop; stacked title, chart, figures on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3ECE1,#1E1915);--paper:light-dark(#FBF7F0,#29221C);--ink:light-dark(#33261D,#F1E8DA);
+--soft:light-dark(#6E5C4E,#BFAF9C);--line:light-dark(#DCCDB7,#47392E);--sand:light-dark(#E4D5BF,#3A2F26);
+--car:light-dark(#9C5E2E,#D49A63);--nuit:light-dark(#2E3A55,#9FB0D6);--nuitbg:light-dark(#2E3A55,#1A2236);--disc:light-dark(#C9563C,#E58A70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:18px;align-items:center;overflow-x:auto}
+.nav b{font-family:Marcellus,serif;font-size:22px;font-weight:400;flex:none}
+.nav a{color:var(--soft);text-decoration:none;font-size:14px;flex:none;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.fg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fg b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1;color:var(--car)}
+.fg span{font-size:14px;color:var(--soft)}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px clamp(14px,2vw,24px)}
+.chart h3{font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:600}
+.axis,.row{display:grid;grid-template-columns:8.6em minmax(0,1fr) 7.2em;gap:10px;align-items:center}
+.row{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.row.me{background:color-mix(in srgb,var(--car) 12%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px;font-weight:600}
+.trk{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 16.666%)}
+.zone{position:absolute;top:-4px;bottom:-4px;border-radius:6px}
+.bar{position:absolute;top:6px;height:10px;border-radius:6px;background:var(--soft)}
+.bar.pt{width:10px!important;border-radius:50%}
+.me .bar{background:var(--car);height:14px;top:4px}
+.ghost{position:absolute;top:5px;width:12px;height:12px;border:2px solid var(--disc);border-radius:50%}
+.val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{font-size:13px;color:var(--soft);margin-top:4px}
+.ticks{display:flex;justify-content:space-between}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600;background:var(--sand)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--sand);white-space:nowrap}
+.tag.red{background:color-mix(in srgb,var(--disc) 20%,transparent);color:var(--disc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .so{font-size:14px;color:var(--soft)}
+.card .do{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.kw{display:grid;grid-template-columns:15em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;padding:6px 0}
+.kw .t{height:16px;border-radius:4px;background:#E4D5BF}
+.kw.o .t{background:#D49A63}
+.dark{background:var(--nuitbg);color:#F1E8DA}
+.dark .lead,.dark .so{color:#C9C3D6}
+.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
+.chip{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.chip div{height:92px;display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;font-weight:600}
+.chip p{font-size:14px;padding:8px 10px 10px;margin:0;color:var(--soft)}
+.chip p b{color:var(--ink);display:block;font-weight:600}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.big{font-family:Marcellus,serif;font-size:clamp(40px,6vw,72px);line-height:1}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.b1,.b2{font:600 16px "Instrument Sans",sans-serif;padding:13px 24px;border-radius:99px;border:0;min-height:44px}
+.b1{background:#9C5E2E;color:#fff}
+.b2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#2E3A55;color:#fff}
+.pill.c{background:#E4D5BF;color:#33261D}
+.foam{width:100%;height:auto;display:block}
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.mock{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mock .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px}
+.mock .hd{padding:22px 16px 18px;min-height:150px}
+.mock .hd h3{font-size:24px;margin-bottom:10px}
+.mock .bt{display:inline-block;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600}
+.mock .ft{padding:12px 16px;font-size:14px;background:var(--paper);color:var(--ink)}
+.rec{outline:3px solid var(--car);outline-offset:3px}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:8px;max-width:70ch}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.spec{grid-template-columns:minmax(0,1fr)}
+.axis,.row{grid-template-columns:6.4em minmax(0,1fr) 5.6em;gap:6px}
+.row{font-size:13px}
+.kw{grid-template-columns:minmax(0,1fr) 3.5em}.kw .t{grid-column:1/-1;grid-row:2}
+table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px;text-align:right}
+.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}
+.stack td.n{white-space:normal}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+<b>nidou</b>
+<a href="#marche">Le marché</a><a href="#constats">Constats</a><a href="#recherche">Recherches</a><a href="#palette">Palette</a><a href="#typo">Typo</a><a href="#ton">Ton</a><a href="#photos">Photos</a><a href="#choix">Les 3 DA</a><a href="#suite">À faire</a>
+</nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Le haut de gamme chaleureux est libre : Nidou le prend</h1>
+<p class="lead" style="margin-top:14px">Les petits prix (40 à 80 €) crient « promo » en orange avec des prix barrés. Le haut de gamme (96 à 130 € l'entrée de gamme) est vert sapin, bleu ou froid. En France, personne ne vend un panier orthopédique premium dans une ambiance douce, chaude et « maison ». Nidou est à 109,90 €, il doit avoir l'air de les valoir.</p>
+<div class="figs">
+<div class="fg"><b>11</b><span>concurrents analysés</span></div>
+<div class="fg"><b>4 / 11</b><span>utilisent la police Poppins</span></div>
+<div class="fg"><b>1 / 11</b><span>a des titres avec empattements</span></div>
+<div class="fg"><b>2 670</b><span>recherches « orthopédique » par mois</span></div>
+</div>
+</div>
+<figure class="chart" style="margin:0">
+<h3>Prix des paniers orthopédiques, du plus petit au plus grand</h3>
+<div id="pc"></div>
+<div class="axis"><span></span><div class="ticks"><span>0 €</span><span>100 €</span><span>200 €</span><span>300 €</span></div><span></span></div>
+<div class="key"><span><i style="background:color-mix(in srgb,var(--disc) 16%,transparent)"></i>zone « promo »</span><span><i style="background:color-mix(in srgb,var(--nuit) 14%,transparent)"></i>zone premium</span><span><i style="border:2px solid var(--disc)"></i>ancien prix barré affiché</span></div>
+<p class="src">Prix relevés sur les sites le 8 décembre 2026. Un seul point = un seul prix visible (« à partir de »).</p>
+</figure>
+</div></header>
+
+<section class="band" id="marche" style="background:var(--paper)"><div class="wrap">
+<h2>Ce que montrent les 11 concurrents</h2>
+<p class="lead">Couleurs, polices et boutons relevés directement sur leurs pages d'accueil.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Marque</th><th>Style</th><th>Prix d'entrée</th><th>Couleur principale</th><th>Police</th><th>Boutons</th><th>Accroche commerciale</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="src">n.c. = pas de prix en euros visible pour un panier orthopédique. Barker Beds est le leader américain du panier orthopédique, ajouté comme référence.</p>
+</div></section>
+
+<section class="band" id="constats"><div class="wrap">
+<h2>Six constats, six règles pour Nidou</h2>
+<div class="cols" id="cs"></div>
+</div></section>
+
+<section class="band dark" id="recherche"><div class="wrap">
+<h2>Ce que les Français tapent sur Google</h2>
+<p class="lead">Recherches par mois en France. Les besoins à montrer en premier sur le site et dans les pubs : <b style="color:#F1E8DA">grands chiens</b>, <b style="color:#F1E8DA">lavable</b> et <b style="color:#F1E8DA">orthopédique</b>.</p>
+<div id="kw" style="margin-top:14px"></div>
+<p class="src" style="color:#C9C3D6">Source : Semrush, base France, décembre 2026. En caramel : les mots-clés qui contiennent « orthopédique » ou « mémoire de forme ». « Panier chien âgé » n'a pas assez de recherches pour être mesuré : on parle de « chien âgé » dans les textes, pas dans les titres SEO.</p>
+</div></section>
+
+<section class="band" id="palette"><div class="wrap">
+<h2>Palette : lin, caramel et bleu nuit</h2>
+<p class="lead">On garde le beige et le caramel que tu as choisis pour Nidou. On ajoute un bleu nuit pour tout ce qui parle de sommeil et de soutien. Aucun concurrent n'associe ces trois couleurs.</p>
+<div class="pal" id="pal"></div>
+<p class="src">Contrastes vérifiés : texte cacao sur lin 12,7:1 ; blanc sur caramel 5,2:1 (boutons OK) ; blanc sur bleu nuit 11,7:1. Le caramel sur fond lin (4,4:1) est réservé aux gros titres et aux chiffres, jamais au petit texte.</p>
+</div></section>
+
+<section class="band" id="typo" style="background:var(--paper)"><div class="wrap spec">
+<div>
+<h2>Typographie</h2>
+<div class="big">Marcellus</div>
+<p class="so" style="color:var(--soft)">Titres, prix, logo « nidou » en minuscules. Une police à empattements doux, sculptée : elle fait « maison de qualité » sans faire luxe froid. Seul Barker Beds a des titres de ce genre.</p>
+<div style="font:600 30px 'Instrument Sans',sans-serif;margin-top:16px">Instrument Sans</div>
+<p style="color:var(--soft)">Textes, boutons, menus. Claire et moderne, plus fine que Poppins (la police de 4 concurrents sur 11).</p>
+</div>
+<div class="card">
+<h3>Les 4 tailles, pas une de plus</h3>
+<div style="font-family:Marcellus,serif;font-size:44px;line-height:1.05">Il dort mieux.</div>
+<div style="font-family:Marcellus,serif;font-size:28px;margin-top:8px">Canapé à rebords · 109,90 €</div>
+<p style="margin-top:10px">Texte courant en 16 px. Une mousse à mémoire de forme qui épouse le corps de ton chien et soulage ses articulations.</p>
+<p style="font-size:13px;color:var(--soft)">Petites mentions en 13 px : livraison suivie, retours 30 jours.</p>
+<h3 style="margin-top:14px">Boutons et étiquettes</h3>
+<div class="btns"><button class="b1" type="button">Choisir sa taille</button><button class="b2" type="button">Guide des tailles</button></div>
+<div class="btns"><span class="pill">Mémoire de forme</span><span class="pill c">Housse lavable 30 °C</span><span class="pill c">Du S au XXL</span></div>
+<p style="font-size:14px;color:var(--soft)">Boutons en pilule (bord arrondi complet), caramel pour l'action principale, contour cacao pour le reste. Étiquettes bleu nuit pour la technique, sable pour les avantages pratiques.</p>
+</div>
+</div></section>
+
+<section class="band" id="signature"><div class="wrap spec">
+<div>
+<h2>Le signe Nidou : la coupe du panier</h2>
+<p>Partout où un concurrent met une photo de promo, Nidou montre l'intérieur du panier, en coupe, comme un échantillon de tapissier. C'est la preuve que le prix est justifié. On la réutilise sur la fiche produit, en pub (vidéo de la main qui appuie sur la mousse) et sur le carton d'emballage.</p>
+<p style="color:var(--soft);font-size:14px">Les épaisseurs exactes sont à remplir avec la fiche technique du fournisseur avant publication. N'écris aucun chiffre que tu n'as pas vérifié sur l'échantillon.</p>
+</div>
+<svg class="foam" viewBox="0 0 520 260" role="img" aria-label="Coupe d'un panier : housse, mousse à mémoire de forme, mousse de soutien, base antidérapante">
+<defs><pattern id="pores" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="rgba(51,38,29,.18)"/><circle cx="8" cy="8" r="1" fill="rgba(51,38,29,.14)"/></pattern></defs>
+<path d="M20 70 Q20 40 50 40 L110 40 Q130 40 130 70 L130 92 L390 92 L390 70 Q390 40 420 40 L470 40 Q500 40 500 70 L500 206 L20 206 Z" fill="#E4D5BF"/>
+<rect x="40" y="96" width="440" height="40" rx="6" fill="#F3DFC4"/><rect x="40" y="96" width="440" height="40" rx="6" fill="url(#pores)"/>
+<rect x="40" y="140" width="440" height="44" rx="6" fill="#D9C2A1"/><rect x="40" y="140" width="440" height="44" rx="6" fill="url(#pores)"/>
+<rect x="20" y="206" width="480" height="12" rx="4" fill="#33261D"/>
+<path d="M20 70 Q20 40 50 40 L110 40 Q130 40 130 70 L130 92 L390 92 L390 70 Q390 40 420 40 L470 40 Q500 40 500 70" fill="none" stroke="#9C5E2E" stroke-width="5"/>
+<g font-family="Instrument Sans,sans-serif" font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">
+<text x="140" y="28">Housse déhoussable, passepoil caramel</text>
+<text x="56" y="122">Mousse à mémoire de forme</text>
+<text x="56" y="167">Mousse de soutien haute densité</text>
+<text x="300" y="246">Base antidérapante</text></g>
+<line x1="296" y1="241" x2="270" y2="219" stroke="var(--ink)" stroke-width="1.2"/>
+</svg>
+</div></section>
+
+<section class="band" id="ton" style="background:var(--paper)"><div class="wrap">
+<h2>Le ton : un ami qui s'y connaît, jamais un vendeur pressé</h2>
+<div class="cols" id="tn"></div>
+</div></section>
+
+<section class="band" id="photos"><div class="wrap">
+<h2>Photos et vidéos</h2>
+<div class="cols">
+<div class="card"><h3>À faire</h3><ul style="margin:0;padding-left:1.2em" id="pdo"></ul></div>
+<div class="card"><h3>À éviter</h3><ul style="margin:0;padding-left:1.2em" id="pno"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="choix" style="background:var(--sand)"><div class="wrap">
+<h2>Trois DA possibles : choisis un numéro</h2>
+<p class="lead" style="color:var(--ink)">La n° 1 est ma recommandation (entourée). Les deux autres restent dans les codes du haut de gamme chaleureux, sans les styles que tu as déjà refusés (noir et or, vert et terracotta, arches).</p>
+<div class="mocks" id="mk"></div>
+</div></section>
+
+<section class="band" id="suite"><div class="wrap spec">
+<div>
+<h2>Prochaine action</h2>
+<ol class="steps">
+<li><b>Réponds-moi « DA 1 », « DA 2 » ou « DA 3 ».</b> Si c'est la 1, le site Nidou garde sa base, je l'ajuste.</li>
+<li>J'applique la DA au site Nidou : couleurs, boutons pilule, étiquettes, bloc « coupe du panier » sur chaque fiche produit.</li>
+<li>Demande au fournisseur la fiche technique (épaisseur et densité de chaque mousse) et une photo de coupe : c'est la preuve qui justifie 109,90 €.</li>
+<li>Commande un échantillon M et filme la main qui appuie dans la mousse : ta première pub.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Pourquoi pas les prix barrés ?</h3>
+<p>Les deux concurrents les moins chers (DodoDog, Dog Trotter) affichent en permanence un faux ancien prix. À 109,90 €, ça ferait « dropshipping » et ça casse la confiance. Et un prix barré doit correspondre à un vrai prix pratiqué avant la baisse : le droit français le contrôle (DGCCRF). Nidou gagne avec des garanties visibles, pas avec des pourcentages.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Livret de DA Nidou, 8 décembre 2026. Données : pages d'accueil et fiches produits des concurrents (relevé Firecrawl), volumes Google France (Semrush).</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAX=300,pc=v=>(v/MAX*100).toFixed(2)+'%';
+const P=[
+{n:'DodoDog',a:39.9,old:57.9},{n:'Dog Trotter',a:49.9,old:59.9},{n:'Expert Ortho.',a:78.99},
+{n:'Knuffelwuff',a:95.95,b:290.95},{n:'Nidou',a:109.9,b:239.9,me:1},{n:'Memorypur',a:129},{n:'William Walker',a:129.9,b:199.9}];
+const fmt=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+document.getElementById('pc').innerHTML=P.map(p=>`<div class="row${p.me?' me':''}"><span>${esc(p.n)}</span><div class="trk">
+<span class="zone" style="left:${pc(35)};width:${pc(45)};background:color-mix(in srgb,var(--disc) 16%,transparent)"></span>
+<span class="zone" style="left:${pc(95)};width:${pc(35)};background:color-mix(in srgb,var(--nuit) 14%,transparent)"></span>
+${p.old?`<span class="ghost" style="left:calc(${pc(p.old)} - 6px)"></span>`:''}
+<span class="bar${p.b?'':' pt'}" style="left:calc(${pc(p.a)} - ${p.b?0:5}px);${p.b?`width:${pc(p.b-p.a)}`:''}"></span></div>
+<span class="val">${p.b?fmt(p.a).replace(' €','')+'–'+fmt(p.b):fmt(p.a)}</span></div>`).join('');
+
+const C=[
+['William Walker','Premium allemand','129,90 €','#113E20','vert sapin','Poppins','Pilule','Aucune promo, design'],
+['DodoDog','Petit prix','39,90 €','#D26046','terracotta','Figtree + Josefin Sans','Carrés','−30 %, prix barré 57,90 €'],
+['Dog Trotter','Petit prix','49,90 €','#E9573B','orange vif','Poppins','Pilule','Prix barré 59,90 €, essai 30 j'],
+['Expert Orthopédique','Généraliste','78,99 €','#648D66','sauge','Atkinson + Barlow','Pilule','Code −10 %'],
+['Knuffelwuff','Premium allemand','95,95 €','#7D553C','brun','Alegreya Sans','Carrés','Tissus, matières'],
+['Memorypur','Matelas premium','129,00 €','#15AAE1','bleu ciel','Heebo + Open Sans','Contour','Garantie 2 ans, retours gratuits'],
+['Omlet','Design anglais','n.c.','#1F583C','vert','Fellix','Arrondis','Retours 180 j, garantie 2 ans'],
+['Bagane','Déco éco, Lyon','n.c.','#284C58','bleu pétrole','Poppins','Carrés','Fabriqué en Europe, 4,9/5'],
+['Petformed','Vétérinaire','n.c.','#2D40AC','bleu roi','TT Norms Pro','Arrondis','Conçu avec des vétos'],
+['Barker Beds (US)','Leader ortho','n.c.','#AE633D','caramel','Fraunces + DM Sans','Carrés','« Cliniquement prouvé »'],
+['French Bandit','Accessoires fun','n.c.','#DC0D0D','rouge','Poppins + Lato','Carrés','Livraison offerte dès 100 €']];
+const H=['Marque','Style','Prix d\'entrée','Couleur principale','Police','Boutons','Accroche commerciale'];
+document.getElementById('tb').innerHTML=C.map(r=>`<tr><td data-l="${H[0]}"><b>${esc(r[0])}</b></td><td data-l="${H[1]}">${esc(r[1])}</td><td class="n" data-l="${H[2]}">${esc(r[2])}</td><td data-l="${H[3]}"><span><span class="sw" style="background:${esc(r[3])}"></span>${esc(r[4])}</span></td><td data-l="${H[4]}">${esc(r[5])}</td><td data-l="${H[5]}">${esc(r[6])}</td><td data-l="${H[6]}">${/[%€]|barré/.test(r[7])&&/−|barré/.test(r[7])?`<span class="tag red">${esc(r[7])}</span>`:esc(r[7])}</td></tr>`).join('');
+
+const K=[
+['Les couleurs sont prises','3 marques en vert, 3 en bleu, 2 en orange. Le caramel n\'existe qu\'aux États-Unis (Barker Beds), le leader du panier orthopédique.','Lin + caramel + bleu nuit : chaud comme Barker, unique en France.'],
+['Tout le monde en Poppins','4 concurrents sur 11 ont la même police ronde. Un seul a des titres à empattements.','Titres en Marcellus : on reconnaît Nidou sans voir le logo.'],
+['Le petit prix crie','Les deux moins chers affichent −30 % et des prix barrés en continu.','Zéro prix barré. On montre les garanties, la coupe du panier, la taille.'],
+['Le premium rassure par la preuve','Memorypur : garantie 2 ans. Omlet : retours 180 jours. Petformed : conçu avec des vétos.','Bandeau de garanties sous chaque prix : livraison suivie, retours 30 jours, housse lavable.'],
+['Les gros chiens cherchent','« Panier chien xxl » : 1 900 recherches par mois, presque le double de « panier orthopédique chien ».','Photos de grands chiens (Labrador, Berger) en premier, le XXL bien visible.'],
+['Le lavage inquiète','« Panier chien lavable » : 590 recherches par mois, autant que « lit orthopédique chien ».','Étiquette « Housse lavable » sur chaque carte produit et une vidéo du déhoussage.']];
+document.getElementById('cs').innerHTML=K.map(k=>`<div class="card"><h3>${esc(k[0])}</h3><p class="so">${esc(k[1])}</p><div class="do">${esc(k[2])}</div></div>`).join('');
+
+const W=[['panier chien',14800],['panier chien xxl',1900],['panier orthopédique chien',1000,1],['lit orthopédique chien',590,1],['panier chien lavable',590],['coussin orthopédique chien',480,1],['matelas orthopédique chien',480,1],['panier chien design',390],['panier chien grande taille',110],['panier chien mémoire de forme',90,1],['panier chien arthrose',30,1]];
+const wm=Math.max(...W.map(w=>w[1]));
+document.getElementById('kw').innerHTML=W.map(w=>`<div class="kw${w[2]?' o':''}"><span>${esc(w[0])}</span><div><div class="t" style="width:${Math.max(1,w[1]/wm*100).toFixed(1)}%"></div></div><span class="val">${w[1].toLocaleString('fr-FR')}</span></div>`).join('');
+
+const L=[['Lin','#F3ECE1','#33261D','Fond de toutes les pages'],['Sable','#E4D5BF','#33261D','Cartes, étiquettes, bandeaux'],['Caramel','#9C5E2E','#fff','Bouton « Acheter », prix, passepoil'],['Cacao','#33261D','#F3ECE1','Texte, pied de page'],['Bleu nuit','#2E3A55','#fff','Sommeil, technique, soutien']];
+document.getElementById('pal').innerHTML=L.map(l=>`<div class="chip"><div style="background:${l[1]};color:${l[2]}">${l[1]}</div><p><b>${esc(l[0])}</b>${esc(l[3])}</p></div>`).join('');
+
+const T=[['Dire','« Il s\'installe, il soupire, il dort. »','plutôt que « Le meilleur panier du marché !!! »'],['Expliquer','« La mousse épouse ses hanches au lieu de s\'écraser sous son poids. »','plutôt que « Technologie orthopédique révolutionnaire »'],['Rassurer','« Pas la bonne taille ? On l\'échange, retours 30 jours. »','plutôt que « Stock limité, plus que 3 ! »']];
+document.getElementById('tn').innerHTML=T.map(t=>`<div class="card"><h3>${esc(t[0])}</h3><p style="font-family:Marcellus,serif;font-size:21px;line-height:1.25">${esc(t[1])}</p><p class="so">${esc(t[2])}</p></div>`).join('')+'<div class="card"><h3>Règles</h3><p class="so" style="margin:0">Tutoiement (comme sur le site), phrases courtes, aucun emoji dans les titres, aucune promesse médicale (« guérit l\'arthrose » est interdit), aucun avis inventé.</p></div>';
+
+const D=['Lumière du jour chaude, fenêtre sur le côté, salon réel (parquet, plaid, plante)','Chiens âgés et grands chiens : museau gris, Labrador, Berger, Golden','Gros plan de la main qui appuie dans la mousse, puis la mousse qui remonte','Plan large : le panier dans la pièce, pour montrer la taille réelle','Fond lin ou sable uni pour les photos produit, même angle (3/4 avant) pour tous les modèles'];
+const N=['Fond blanc pur avec le chien détouré (fait « Amazon »)','Bandeaux rouges « −30 % » et comptes à rebours','Photos fournisseur floues ou avec texte chinois : garder « Photo à venir » plutôt','Images ou vidéos créées par IA (tu les as refusées, et ça se voit)','Chiots : ce n\'est pas l\'acheteur d\'un panier orthopédique'];
+document.getElementById('pdo').innerHTML=D.map(d=>`<li>${esc(d)}</li>`).join('');
+document.getElementById('pno').innerHTML=N.map(d=>`<li>${esc(d)}</li>`).join('');
+
+const M=[
+{n:'DA 1 · Nid chaud',rec:1,bg:'#F3ECE1',ink:'#33261D',top:'#E4D5BF',bt:'#9C5E2E',btc:'#fff',h:'Il dort mieux, tu le vois.',d:'Lin, caramel, touches de bleu nuit. Continuité avec ton site : on garde ce qui marche et on le rend plus haut de gamme.'},
+{n:'DA 2 · Nuit calme',bg:'#2E3A55',ink:'#F3ECE1',top:'#25304A',bt:'#E4D5BF',btc:'#33261D',h:'Des nuits qui soulagent.',d:'Bleu nuit dominant, sable et caramel en accent. Plus « sommeil et soin », un peu plus sérieux, très différent des concurrents.'},
+{n:'DA 3 · Douceur',bg:'#F6E9E4',ink:'#3A2A24',top:'#EBD3CA',bt:'#3A2A24',btc:'#F6E9E4',h:'Le coin préféré de ses vieux jours.',d:'Crème rosée, cacao, boutons foncés. Plus tendre, vise surtout les propriétaires de chiens âgés.'}];
+document.getElementById('mk').innerHTML=M.map(m=>`<div class="mock${m.rec?' rec':''}"><div class="top" style="background:${m.top};color:${m.ink}"><span style="font-family:Marcellus,serif;font-size:18px">nidou</span><span>Paniers · Tailles · Aide</span></div><div class="hd" style="background:${m.bg};color:${m.ink}"><h3>${esc(m.h)}</h3><span class="bt" style="background:${m.bt};color:${m.btc}">Choisir sa taille</span></div><div class="ft"><b>${esc(m.n)}</b>${m.rec?' · recommandée':''}<br><span style="color:var(--soft)">${esc(m.d)}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>
