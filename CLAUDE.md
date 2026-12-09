@@ -23,6 +23,8 @@
 
 - **21st.dev** (26 novembre 2026) : bibliothèque de composants de design (héros, prix, avis, fonds animés…) pour les boutiques. Serveur MCP « 21st » (`https://21st.dev/api/mcp`, en-tête `x-api-key`) ajouté au démarrage des sessions cloud (script de l'environnement « Default ») ; la clé est mise par le proxy (secret réseau pour `21st.dev`). Sur le Mac : `claude mcp add -s user --transport http 21st https://21st.dev/api/mcp -H "x-api-key: SA_CLE"`.
 
+- **KIE** (9 décembre 2026), skill `kie-models` (`.claude/skills/kie-models/`) : génère images et vidéos IA (Seedance, Kling, Veo…) sur api.kie.ai. Hôtes kie.ai et api.kie.ai autorisés dans l'environnement « Default » ; la clé KIE doit être enregistrée comme secret réseau pour `api.kie.ai` (jamais dans le chat ni le dépôt).
+
 ## Les projets
 - `affute/` : Affûté, l'appli de sèche et de prise de masse (voir `affute/README.md`). En ligne sur https://hamo270000-glitch.github.io/mon-site/affute/
 - Racine (`index.html`, `js/`, `css/`) : Clair, le scanner alimentaire (voir `README.md`). En ligne sur https://hamo270000-glitch.github.io/mon-site/
