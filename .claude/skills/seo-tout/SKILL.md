@@ -29,3 +29,6 @@ Un seul rapport `{domaine}-seo/RAPPORT-SEO.md` :
 - Les **5 actions les plus rentables** d'abord (critique > élevé > moyen), chacune avec : quoi faire, effort, comment vérifier
 - Le détail des 6 analyses en dessous
 Termine par la prochaine action à faire. Range le rapport dans `Site N/` correspondant s'il s'agit d'une boutique du dossier e-commerce.
+
+## Après le rapport : angle marketing et textes
+Utilise le skill `copywriting-angle` : propose 3 angles marketing à partir du plus gros écart trouvé (ex. absence de guides de conseil, fiches produits génériques), recommande-en un, puis propose d'écrire les textes (fiches, catégories, guides) avec le brief SEO correspondant.
