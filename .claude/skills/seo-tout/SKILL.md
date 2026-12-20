@@ -1,0 +1,31 @@
+---
+name: seo-tout
+description: Analyse SEO complète en une seule commande - lance en parallèle audit, page, e-commerce, technique, schema/sitemap/plan et GEO sur une boutique. À utiliser dès que l'utilisateur demande « le SEO » d'un site, sans préciser quelle analyse.
+---
+
+# SEO tout-en-un
+
+Commande : `/seo-tout <url>` (ex. `/seo-tout https://ta-boutique.com`).
+Réponds en français, simplement, avec la prochaine action à faire.
+
+## Prérequis
+Le skill Claude SEO (AgriciDaniel/claude-seo, v3.0.0) doit être installé dans `~/.claude/skills/seo/`.
+Si `~/.claude/skills/seo/SKILL.md` manque : clone `https://github.com/AgriciDaniel/claude-seo.git` (--depth 1, tag v3.0.0), lis `install.sh`, lance-le. Dis à l'utilisateur que l'installation ne reste pas d'une session à l'autre tant qu'elle n'est pas dans le script de démarrage.
+
+## Ce que tu fais (les 6 en même temps)
+Lance **en parallèle, dans le même message**, ces 6 analyses (agents/skills SEO), en passant `output_dir={domaine}-seo` :
+1. **Audit** du site entier (`/seo audit`)
+2. **Page** : la page d'accueil et 2 fiches produits (`/seo page`)
+3. **E-commerce** : fiches produits, schema Product, Shopping (`/seo ecommerce`)
+4. **Technique** : crawl, indexation, mobile, vitesse (`/seo technical`)
+5. **Données** : schema + sitemap + plan SEO (`/seo schema`, `/seo sitemap`, `/seo plan ecommerce`)
+6. **GEO** : visibilité dans ChatGPT, Perplexity, résumés Google (`/seo geo`)
+
+Si Chromium n'est pas dispo (hôte `cdn.playwright.dev` bloqué), continue sans rendu JavaScript et dis-le.
+
+## Résultat
+Un seul rapport `{domaine}-seo/RAPPORT-SEO.md` :
+- Note globale /100 et note par catégorie
+- Les **5 actions les plus rentables** d'abord (critique > élevé > moyen), chacune avec : quoi faire, effort, comment vérifier
+- Le détail des 6 analyses en dessous
+Termine par la prochaine action à faire. Range le rapport dans `Site N/` correspondant s'il s'agit d'une boutique du dossier e-commerce.
