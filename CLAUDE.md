@@ -25,8 +25,8 @@
 
 - **KIE** (9 décembre 2026), skill `kie-models` (`.claude/skills/kie-models/`) : génère images et vidéos IA (Seedance, Kling, Veo…) sur api.kie.ai. Hôtes kie.ai et api.kie.ai autorisés dans l'environnement « Default » ; la clé KIE doit être enregistrée comme secret réseau pour `api.kie.ai` (jamais dans le chat ni le dépôt).
 
-- **SEO tout-en-un** (20 décembre 2026), skill `seo-tout` (`.claude/skills/seo-tout/`) : `/seo-tout <url>` lance audit, page, e-commerce, technique, schema/sitemap/plan et GEO en même temps (s'appuie sur Claude SEO, AgriciDaniel/claude-seo v3.0.0, à installer au démarrage des sessions cloud).
-  - **Règle permanente (20 décembre 2026)** : dès que l'utilisateur dit « analyse-moi une boutique en SEO » (ou toute demande SEO sur un site), utilise `seo-tout` et lance les 6 analyses d'un coup, sans redemander.
+- **SEO tout-en-un** (20 décembre 2026), skill `seo-tout` (`.claude/skills/seo-tout/`) : `/seo-tout <url>` lance audit, page, e-commerce, technique, schema/sitemap/plan, GEO et copywriting/angle marketing (7 analyses) en même temps (s'appuie sur Claude SEO, AgriciDaniel/claude-seo v3.0.0, à installer au démarrage des sessions cloud).
+  - **Règle permanente (20 décembre 2026)** : dès que l'utilisateur dit « analyse-moi une boutique en SEO » (ou toute demande SEO sur un site), utilise `seo-tout` et lance les 7 analyses d'un coup, sans redemander.
 - **Copywriting et angle marketing** (20 décembre 2026), skill `copywriting-angle` (`.claude/skills/copywriting-angle/`) : trouve l'angle marketing (cible, douleur, preuve, 3 angles) puis écrit fiches produits, catégories, guides, pubs et emails optimisés SEO. Appelé à la fin de `seo-tout` ; à utiliser aussi pour toute demande « écris la fiche / le texte / l'angle ».
 
 ## Les projets
