@@ -25,6 +25,8 @@
 
 - **KIE** (9 décembre 2026), skill `kie-models` (`.claude/skills/kie-models/`) : génère images et vidéos IA (Seedance, Kling, Veo…) sur api.kie.ai. Hôtes kie.ai et api.kie.ai autorisés dans l'environnement « Default » ; la clé KIE doit être enregistrée comme secret réseau pour `api.kie.ai` (jamais dans le chat ni le dépôt).
 
+- **SEO tout-en-un** (20 décembre 2026), skill `seo-tout` (`.claude/skills/seo-tout/`) : `/seo-tout <url>` lance audit, page, e-commerce, technique, schema/sitemap/plan et GEO en même temps (s'appuie sur Claude SEO, AgriciDaniel/claude-seo v3.0.0, à installer au démarrage des sessions cloud).
+
 ## Les projets
 - `affute/` : Affûté, l'appli de sèche et de prise de masse (voir `affute/README.md`). En ligne sur https://hamo270000-glitch.github.io/mon-site/affute/
 - Racine (`index.html`, `js/`, `css/`) : Clair, le scanner alimentaire (voir `README.md`). En ligne sur https://hamo270000-glitch.github.io/mon-site/
