@@ -23,11 +23,11 @@ const nav = [['index.html', 'Accueil', 'accueil'], ['lit.html', 'Le lit', 'lit']
 $('#entete').outerHTML = `${P.provisoire ? '<p class="maq">Maquette : tailles et prix provisoires</p>' : ''}<div class="barre">Livraison offerte en France</div>
 <header class="tete"><div class="env">
   <button class="ico menu-b" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-  <a class="logo" href="index.html" aria-label="Nidou, accueil">NIDOU<small>Couchage pour chiens</small></a>
+  <a class="logo" href="index.html" aria-label="Panier Chien, accueil"><img src="img/logo.svg" alt="Panier Chien" width="133" height="68"></a>
   <button class="ico" data-panier aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1"/></svg><span class="nb"></span></button>
   <nav class="nav" aria-label="Menu principal">${nav.map(n => `<a href="${n[0]}"${n[2] === ici ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
 </div></header>`;
-$('#pied').outerHTML = `<footer><div class="env"><a class="logo" href="index.html">NIDOU</a><div class="pied">
+$('#pied').outerHTML = `<footer><div class="env"><a class="logo" href="index.html" aria-label="Panier Chien, accueil"><img src="img/logo.svg" alt="Panier Chien" width="133" height="68"></a><div class="pied">
   <div><p class="cap">Aide</p><ul><li><a href="${A}#livraison">Livraison</a></li><li><a href="${A}#retours">Retours</a></li><li><a href="${A}#questions">Questions fréquentes</a></li></ul></div>
   <div><p class="cap">Le lit</p><ul><li><a href="lit.html">Lit orthopédique Teddy</a></li><li><a href="${A}#tailles">Guide des tailles</a></li><li><a href="${A}#entretien">Entretien</a></li></ul></div>
   <div></div>
@@ -67,26 +67,8 @@ function carrousel(z) {
 
 /* Accueil */
 if (ici === 'accueil') {
-  const C = $('#choix');
-  const voir = t => {
-    const x = T[t];
-    $$('[data-t]', C).forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-    $('.infos', C).innerHTML = `<h2>Le lit Teddy en ${t}</h2><div class="mesure"><p class="cap">Longueur du chien</p><span>du nez à la base de la queue</span>jusqu’à <b>${x.chien} cm</b></div>${dessin(t)}<div><p class="cap">Races courantes</p><p>${x.races.join(', ')}</p></div><p>Entre deux tailles, prenez la plus grande.</p>`;
-    const l = $('.selec .btn', C); l.href = 'lit.html?taille=' + t; l.textContent = `Voir la taille ${t}`;
-  };
-  $('.tailles', C).innerHTML = boutons(P.tailleParDefaut);
-  $('.tailles', C).onclick = e => e.target.dataset.t && voir(e.target.dataset.t);
-  voir(P.tailleParDefaut);
   $('.guide').innerHTML = Object.entries(T).map(([t, x]) => `<li>${dessin(t)}<h3 class="cap">Taille ${t}</h3><p class="m">chien jusqu’à<br><b>${x.chien} cm</b></p>${x.races.map(r => `<p class="r">${r}</p>`).join('')}<a class="btn" href="lit.html?taille=${t}">Voir ce lit</a></li>`).join('');
   $('#dessin-tailles').innerHTML = dessin('XXL');
-  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: i }) => { if (!i) v.pause(); else if (!v.dataset.stop) v.play().catch(() => {}); }), { threshold: .3 });
-  $$('.videos figure').forEach(f => {
-    const v = $('video', f), b = document.createElement('button'); b.className = 'lect'; f.append(b);
-    const maj = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'; b.ariaLabel = v.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause'; };
-    v.onplay = v.onpause = maj; b.onclick = () => { if (v.paused) { delete v.dataset.stop; v.play(); } else { v.dataset.stop = 1; v.pause(); } }; maj();
-    if (calme) v.dataset.stop = 1; io.observe(v);
-  });
   const ouvre = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   addEventListener('hashchange', ouvre); ouvre();
 }
