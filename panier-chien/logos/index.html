@@ -12,15 +12,17 @@ figcaption{position:absolute;left:16px;bottom:14px;background:#fff;color:#141312
 .p figure{padding:56px 40px 76px;border:1px solid #e6e2db;margin:-1px 0 0 -1px}.p img{height:90px;object-fit:contain}
 footer{height:60px}
 </style></head><body>
-<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 15 premiers s’inspirent des marques premium australiennes et américaines.</p></header>
-<div class="g" id="a"></div>
+<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 15 premiers sont les plus luxueux : emblèmes, or et gaufrage.</p></header>
+<div class="g" id="n"></div>
+<h2>Inspirés des marques premium australiennes et américaines</h2><div class="g" id="a"></div>
 <h2>La patte seule, écriture du 17</h2><div class="g p" id="b"></div>
 <h2>Les séries précédentes</h2><div class="g" id="c"></div><footer></footer>
 <script>
 const V='../logo/variantes-premium/',W='../logo/variantes-17-patte/';
 const f=(s,t)=>`<figure><img loading="lazy" src="${s}" alt="Logo Panier Chien, ${t}"><figcaption>${t}</figcaption></figure>`;
-const A={aerien:'aérien',empile:'empilé',etiquette:'étiquette',tissee:'tissée',medaillon:'médaillon',geometrique:'géométrique',aere:'aéré',tete:'tête',carre:'carré',retro:'rétro',decoupee:'découpée',coeur:'cœur',deco:'déco'};
-const nom=s=>{const[n,...r]=s.split('-');return n.replace(/^0/,'')+'. '+r.join(' ').replace(/\b(aerien|empile|etiquette|tissee|medaillon|geometrique|aere|tete|tache|carre|retro|elancee|decoupee|coeur|deco|a ouvert)\b/g,m=>A[m]||m).replace(/^./,c=>c.toUpperCase())};
+const A={entrelace:'entrelacé',camee:'camée',levrier:'lévrier',aerien:'aérien',empile:'empilé',etiquette:'étiquette',tissee:'tissée',medaillon:'médaillon',geometrique:'géométrique',aere:'aéré',tete:'tête',carre:'carré',retro:'rétro',decoupee:'découpée',coeur:'cœur',deco:'déco'};
+const nom=s=>{const[n,...r]=s.split('-');return n.replace(/^0/,'')+'. '+r.join(' ').replace(/\b(entrelace|camee|levrier|aerien|empile|etiquette|tissee|medaillon|geometrique|aere|tete|tache|carre|retro|elancee|decoupee|coeur|deco|a ouvert)\b/g,m=>A[m]||m).replace(/^./,c=>c.toUpperCase())};
 const put=(id,l,d,e='.svg',p='')=>document.getElementById(id).innerHTML=l.split(' ').map(x=>f(d+p+x+e,(p?'Patte ':'')+nom(x))).join('');
+put('n','58-entrelace 59-camee 60-sommeil 61-cartouche 62-gravure 63-cachet-de-cire 64-grandes-initiales 65-losange 66-toile 67-gaufrage 68-collier 69-calligraphie 70-levrier 71-grande-lettre 72-lingot',V);
 put('a','43-contraste 44-aerien 45-haute-couture 46-bordeaux 47-empile 48-italique 49-initiales 50-petite-patte 51-a-ouvert 52-cuir 53-etiquette-tissee 54-trait 55-large 56-medaillon 57-duo',V);put('b','01-ronde 02-douce 03-classique 04-ta-patte 05-fine 06-ligne 07-coeur 08-coussinet-coeur 09-pastille 10-decoupee',W,'-fonce.svg','17-');put('c','01-signature 02-or 03-sceau 04-panier 05-mot 06-relief 07-monogramme 08-maison 09-blason 10-sieste 11-horizontal 12-lettrine 13-ruban 14-lauriers 15-art-deco 16-p-geometrique 17-patte-geometrique 18-arc 19-minuscules 20-massif 21-design 22-aere 23-donut 24-monogramme-ligne 25-tete 26-teckel 27-coussin 28-gros-rond 29-oreilles 30-aboiement 31-tache 32-patte-et-nom 33-carre-chien 34-tout-simple 35-etiquette 36-os 37-chien-en-boule 38-ovale 39-bloc 40-tete-ronde 41-retro 42-pop',V);
 </script></body></html>
