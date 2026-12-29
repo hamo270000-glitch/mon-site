@@ -12,8 +12,9 @@ figcaption{position:absolute;left:16px;bottom:14px;background:#fff;color:#141312
 .p figure{padding:56px 40px 76px;border:1px solid #e6e2db;margin:-1px 0 0 -1px}.p img{height:90px;object-fit:contain}
 footer{height:60px}
 </style></head><body>
-<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 12 premiers sont les nouveaux.</p></header>
-<div class="g" id="j"></div>
+<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 5 premiers sont les nouveaux : une idée forte par logo.</p></header>
+<div class="g" id="h"></div>
+<h2>Simples</h2><div class="g" id="j"></div>
 <h2>Dans le style des concurrents</h2><div class="g" id="k"></div>
 <h2>Emblèmes de luxe</h2><div class="g" id="n"></div>
 <h2>Inspirés des marques premium australiennes et américaines</h2><div class="g" id="a"></div>
@@ -22,9 +23,10 @@ footer{height:60px}
 <script>
 const V='../logo/variantes-premium/',W='../logo/variantes-17-patte/';
 const f=(s,t)=>`<figure><img loading="lazy" src="${s}" alt="Logo Panier Chien, ${t}"><figcaption>${t}</figcaption></figure>`;
-const A={elegant:'élégant',centree:'centrée',condense:'condensé',elance:'élancé',heritage:'héritage',entrelace:'entrelacé',camee:'camée',levrier:'lévrier',aerien:'aérien',empile:'empilé',etiquette:'étiquette',tissee:'tissée',medaillon:'médaillon',geometrique:'géométrique',aere:'aéré',tete:'tête',carre:'carré',retro:'rétro',decoupee:'découpée',coeur:'cœur',deco:'déco'};
-const nom=s=>{const[n,...r]=s.split('-');return n.replace(/^0/,'')+'. '+r.join(' ').replace(/\b(elegant|centree|condense|elance|heritage|entrelace|camee|levrier|aerien|empile|etiquette|tissee|medaillon|geometrique|aere|tete|tache|carre|retro|elancee|decoupee|coeur|deco|a ouvert)\b/g,m=>A[m]||m).replace(/^./,c=>c.toUpperCase())};
+const A={affale:'affalé',elegant:'élégant',centree:'centrée',condense:'condensé',elance:'élancé',heritage:'héritage',entrelace:'entrelacé',camee:'camée',levrier:'lévrier',aerien:'aérien',empile:'empilé',etiquette:'étiquette',tissee:'tissée',medaillon:'médaillon',geometrique:'géométrique',aere:'aéré',tete:'tête',carre:'carré',retro:'rétro',decoupee:'découpée',coeur:'cœur',deco:'déco'};
+const nom=s=>{const[n,...r]=s.split('-');return n.replace(/^0/,'')+'. '+r.join(' ').replace(/\b(affale|elegant|centree|condense|elance|heritage|entrelace|camee|levrier|aerien|empile|etiquette|tissee|medaillon|geometrique|aere|tete|tache|carre|retro|elancee|decoupee|coeur|deco|a ouvert)\b/g,m=>A[m]||m).replace(/^./,c=>c.toUpperCase())};
 const put=(id,l,d,e='.svg',p='')=>document.getElementById(id).innerHTML=l.split(' ').map(x=>f(d+p+x+e,(p?'Patte ':'')+nom(x))).join('');
+put('h','94-teckel 95-affale 96-coussin 97-de-dos 98-curieux',V);
 put('j','82-chien-p 83-lettre-chien 84-boule 85-boule-centree 86-serif-doux 87-elegant 88-fin-et-gras 89-point-patte 90-deux-lignes 91-bonne-tete 92-gourmand 93-point-final',V);
 put('k','73-condense 74-elance 75-heritage 76-simple 77-arrondi 78-point 79-symbole 80-patte-et-nom 81-badge',V);
 put('n','58-entrelace 59-camee 60-sommeil 61-cartouche 62-gravure 63-cachet-de-cire 64-grandes-initiales 65-losange 66-toile 67-gaufrage 68-collier 69-calligraphie 70-levrier 71-grande-lettre 72-lingot',V);
