@@ -12,8 +12,9 @@ figcaption{position:absolute;left:16px;bottom:14px;background:#fff;color:#141312
 .p figure{padding:56px 40px 76px;border:1px solid #e6e2db;margin:-1px 0 0 -1px}.p img{height:90px;object-fit:contain}
 footer{height:60px}
 </style></head><body>
-<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 7 premiers sont les nouveaux : premium, en noir et blanc.</p></header>
-<div class="g" id="m"></div>
+<header><h1>Les logos Panier Chien</h1><p>Choisis un numéro et donne-le à Claude. Les 3 premiers sont les nouveaux : le 104 avec une vraie patte de chien.</p></header>
+<div class="g" id="o"></div>
+<h2>Noir et blanc</h2><div class="g" id="m"></div>
 <h2>En couleurs</h2><div class="g" id="h"></div>
 <h2>Simples</h2><div class="g" id="j"></div>
 <h2>Dans le style des concurrents</h2><div class="g" id="k"></div>
@@ -27,6 +28,7 @@ const f=(s,t)=>`<figure><img loading="lazy" src="${s}" alt="Logo Panier Chien, $
 const A={affale:'affalé',elegant:'élégant',centree:'centrée',condense:'condensé',elance:'élancé',heritage:'héritage',entrelace:'entrelacé',camee:'camée',levrier:'lévrier',aerien:'aérien',empile:'empilé',etiquette:'étiquette',tissee:'tissée',medaillon:'médaillon',geometrique:'géométrique',aere:'aéré',tete:'tête',carre:'carré',retro:'rétro',decoupee:'découpée',coeur:'cœur',deco:'déco'};
 const nom=s=>{const[n,...r]=s.split('-');return n.replace(/^0/,'')+'. '+r.join(' ').replace(/\b(affale|elegant|centree|condense|elance|heritage|entrelace|camee|levrier|aerien|empile|etiquette|tissee|medaillon|geometrique|aere|tete|tache|carre|retro|elancee|decoupee|coeur|deco|a ouvert)\b/g,m=>A[m]||m).replace(/^./,c=>c.toUpperCase())};
 const put=(id,l,d,e='.svg',p='')=>document.getElementById(id).innerHTML=l.split(' ').map(x=>f(d+p+x+e,(p?'Patte ':'')+nom(x))).join('');
+put('o','106-patte-douce 107-patte-fine 108-patte-vraie',V);
 put('m','99-oreilles 100-teckel-au-trait 101-levrier-noir 102-un-seul-trait 103-couture 104-petales 105-large',V);
 put('h','94-teckel 95-affale 96-coussin 97-de-dos 98-curieux',V);
 put('j','82-chien-p 83-lettre-chien 84-boule 85-boule-centree 86-serif-doux 87-elegant 88-fin-et-gras 89-point-patte 90-deux-lignes 91-bonne-tete 92-gourmand 93-point-final',V);
